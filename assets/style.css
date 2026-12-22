@@ -210,6 +210,12 @@ footer{border-top:1px solid #ffffff10;padding:34px 0;margin-top:60px;color:var(-
 .bigquote{border:1px solid var(--line);border-radius:24px;padding:36px;background:linear-gradient(150deg,#0e1830,#0a101f);text-align:center}
 .bigquote p{font-size:21px;line-height:1.9;max-width:760px;margin:auto}
 .bigquote span{display:block;color:var(--mut);margin-top:14px;font-size:14.5px}
+.donutwrap{display:flex;align-items:center;gap:20px}.donut{width:104px;height:104px;flex:none}
+.donutlegend{display:flex;flex-direction:column;gap:8px;font-size:12px}.donutlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:7px}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kcol{background:#ffffff05;border:1px solid #ffffff0f;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.kcol b{font-size:11.5px;opacity:.75}.kcard{background:#ffffff09;border:1px solid #ffffff12;border-radius:9px;padding:8px;font-size:11px;line-height:1.6}
+.panel ol{list-style:none;counter-reset:st;padding:0}.panel ol li{counter-increment:st;position:relative;padding-inline-start:42px;margin:12px 0}
+.panel ol li:before{content:counter(st);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121d;font-weight:900;display:grid;place-items:center;font-size:13px}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.player,.mapwrap,.orderwrap,.inbox{grid-template-columns:1fr}.prods,.classes{grid-template-columns:1fr 1fr}.cal{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:980px){.hero,.dhero{grid-template-columns:1fr}.grid,.services,.testis{grid-template-columns:1fr 1fr}.process,.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}}
 @media(max-width:620px){.grid,.services,.testis,.two,.screens,.feats,.metrics{grid-template-columns:1fr}.stats,.process{grid-template-columns:1fr 1fr}.hero{padding-top:44px}.finalcta{padding:40px 22px}.dkpi b{font-size:13.5px}.dgrid{grid-template-columns:1fr}.dlist{display:none}}
