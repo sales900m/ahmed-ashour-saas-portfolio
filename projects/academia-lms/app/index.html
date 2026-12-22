@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديميا — منصتك للتعلم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Cairo,Tahoma,sans-serif;background:#f2f7ff;color:#0d2240;line-height:1.75}
+a{color:#2563eb;text-decoration:none;font-weight:800}
+header{background:#0d2240;color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;flex-wrap:wrap}
+.logo{display:flex;gap:11px;align-items:center}.logo-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-size:23px}
+.logo b{font-size:22px;display:block;line-height:1.2}.logo small{color:#a9c6f5}
+.back{border:1px solid #3d5a85;color:#dbeafe;padding:8px 17px;border-radius:99px}
+.hero{padding:40px 0 8px;text-align:center}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.4}
+.hero h1 span{background:linear-gradient(90deg,#0284c7,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#4a648c;max-width:600px;margin:8px auto 0}
+.mystats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+.mystat{background:#fff;border:1px solid #d7e6fb;border-radius:99px;padding:9px 22px;font-weight:800;box-shadow:0 6px 18px #2563eb12}
+.mystat b{color:#2563eb}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:28px 0 48px}
+.course{background:#fff;border:1px solid #d7e6fb;border-radius:24px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.course:hover{transform:translateY(-5px);box-shadow:0 24px 48px #2563eb22}
+.cover{height:158px;display:grid;place-items:center;font-size:68px;position:relative}
+.cover .lvl{position:absolute;top:13px;inset-inline-start:13px;background:#ffffffdd;color:#0d2240;font-size:11.5px;font-weight:900;border-radius:99px;padding:2px 12px}
+.cbody{padding:19px 21px 21px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cbody h3{font-size:19px;line-height:1.55}
+.teacher{color:#4a648c;font-size:13.5px}
+.meta{display:flex;gap:14px;color:#4a648c;font-size:13px;flex-wrap:wrap}
+.bar{height:9px;border-radius:99px;background:#e3edfb;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .5s}
+.prow{display:flex;justify-content:space-between;font-size:13px;color:#4a648c;margin-top:5px}
+.open{font-family:inherit;cursor:pointer;border:0;background:#2563eb;color:#fff;font-weight:900;padding:12px;border-radius:99px;margin-top:14px;font-size:15px}
+.open:hover{background:#1d4ed8}.open.done{background:#16a34a}
+.player-view{display:none;padding:28px 0 52px}
+.crumb{margin-bottom:16px}
+.player-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}
+.screen{background:#0d2240;border-radius:24px;overflow:hidden;color:#fff;box-shadow:0 26px 56px #0d224044}
+.stage{min-height:330px;display:grid;place-items:center;position:relative;padding:30px;text-align:center}
+.stage .icon{font-size:84px}.stage h2{font-size:24px;margin-top:10px}.stage p{color:#a9c6f5}
+.bigplay{width:78px;height:78px;border-radius:50%;border:0;cursor:pointer;background:#2563eb;color:#fff;font-size:30px;box-shadow:0 16px 38px #2563eb88;transition:.2s;margin-top:18px}
+.bigplay:hover{transform:scale(1.07)}
+.controls{padding:16px 20px 20px;background:#0a1a33}
+.seek{height:9px;border-radius:99px;background:#27436e;cursor:pointer;overflow:hidden}
+.seek i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#60a5fa);transition:width .3s linear}
+.ctimes{display:flex;justify-content:space-between;color:#a9c6f5;font-size:13px;margin-top:7px}
+.cbtns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cbtn{font-family:inherit;cursor:pointer;border:1px solid #3d5a85;background:#132c52;color:#dbeafe;padding:9px 19px;border-radius:99px;font-weight:800}
+.cbtn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.lessons{background:#fff;border:1px solid #d7e6fb;border-radius:24px;padding:20px}
+.lessons h3{margin-bottom:6px}.lessons .hint{color:#4a648c;font-size:13.5px;margin-bottom:14px}
+.lesson{display:flex;gap:11px;align-items:center;width:100%;text-align:right;font-family:inherit;cursor:pointer;border:1.5px solid #e3edfb;background:#fbfdff;border-radius:15px;padding:12px 14px;margin-bottom:9px;font-size:14.5px}
+.lesson:hover{border-color:#93c5fd}.lesson.current{border-color:#2563eb;background:#eff6ff}
+.lesson .st{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e3edfb;color:#2563eb;font-size:13px;font-weight:900}
+.lesson.done .st{background:#16a34a;color:#fff}
+.lesson span:nth-child(2){flex:1;line-height:1.55}.lesson small{color:#4a648c}
+.quiz{background:#fff;border:1px solid #d7e6fb;border-radius:24px;padding:26px;margin-top:22px}
+.quiz h3{font-size:20px;margin-bottom:4px}.quiz .hint{color:#4a648c;font-size:14px;margin-bottom:16px}
+.q{margin-bottom:20px}.q b{display:block;margin-bottom:9px}
+.opt{display:block;width:100%;text-align:right;font-family:inherit;cursor:pointer;border:1.5px solid #d7e6fb;background:#fbfdff;border-radius:13px;padding:11px 15px;margin-bottom:8px;font-size:14.5px}
+.opt:hover{border-color:#93c5fd}.opt.sel{border-color:#2563eb;background:#eff6ff;font-weight:800}
+.opt.right{border-color:#16a34a;background:#f0fdf4}.opt.wrong{border-color:#dc2626;background:#fef2f2}
+.score{display:none;border-radius:16px;padding:18px;text-align:center;font-size:17px;font-weight:900;margin-top:6px}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%) translateY(90px);background:#0d2240;color:#fff;padding:13px 26px;border-radius:99px;font-weight:800;transition:.35s;z-index:90;max-width:92vw;text-align:center;box-shadow:0 18px 40px #0005}
+.toast.show{transform:translateX(50%)}
+@media(max-width:920px){.grid{grid-template-columns:1fr 1fr}.player-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap nav">
+<div class="logo"><span class="logo-mark">🎓</span><span><b>أكاديميا</b><small>تعلّم مهارة جديدة كل يوم</small></span></div>
+<a class="back" href="../index.html">عودة لصفحة العمل</a>
+</div></header>
+
+<main class="wrap" id="catalog-view">
+<section class="hero"><h1>مسارات تعليمية تصنع <span>مستقبلك المهني</span></h1>
+<p>دورات عربية عملية بمشاريع تطبيقية واختبارات تفاعلية وشهادات إتمام، من أفضل المدربين في العالم العربي.</p>
+<div class="mystats">
+<span class="mystat">📚 دوراتي: <b>3</b></span>
+<span class="mystat">✅ دروس مكتملة: <b id="ms-lessons">0</b></span>
+<span class="mystat">🏆 نقاطي: <b id="ms-points">0</b></span>
+</div></section>
+<div class="grid" id="grid"></div>
+</main>
+
+<main class="wrap player-view" id="player-view">
+<div class="crumb"><a href="#" onclick="backToCatalog();return false">← العودة إلى الدورات</a></div>
+<div class="player-grid">
+<div>
+<div class="screen">
+<div class="stage"><div><div class="icon" id="stage-icon">▶️</div>
+<h2 id="stage-title"></h2><p id="stage-sub"></p>
+<button class="bigplay" id="bigplay" onclick="togglePlay()">▶</button></div></div>
+<div class="controls">
+<div class="seek" id="seek" onclick="seekTo(event)"><i id="seek-fill"></i></div>
+<div class="ctimes"><span dir="ltr" id="t-cur">0:00</span><span dir="ltr" id="t-dur">0:00</span></div>
+<div class="cbtns">
+<button class="cbtn primary" id="playbtn" onclick="togglePlay()">▶ تشغيل</button>
+<button class="cbtn" onclick="skip(15)">⏩ +15 ثانية</button>
+<button class="cbtn" onclick="completeLesson()">✓ إكمال الدرس</button>
+<button class="cbtn" onclick="nextLesson()">الدرس التالي ←</button>
+</div></div></div>
+<section class="quiz" id="quiz"></section>
+</div>
+<aside class="lessons"><h3 id="lessons-title"></h3><p class="hint" id="lessons-hint"></p>
+<div class="bar"><i id="course-bar"></i></div><div class="prow"><span>تقدمك في الدورة</span><b id="course-pct">0%</b></div>
+<div style="height:14px"></div><div id="lesson-list"></div></aside>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const COURSES=[
+ {id:1,title:'إدارة المنتجات الرقمية من الصفر',teacher:'م. ريم الدوسري',level:'مبتدئ',icon:'🧭',bg:'linear-gradient(140deg,#bae6fd,#60a5fa)',rate:4.9,students:'12,400',
+  lessons:[['ما هي إدارة المنتجات؟',754],['بحث المستخدم والمقابلات',1450],['خرائط رحلة العميل',1135],['مؤشرات النجاح KPIs',1290],['خارطة طريق المنتج',980]],
+  quiz:[['ما أول خطوة في بناء منتج ناجح؟',['كتابة الكود مباشرة','فهم مشكلة المستخدم','تصميم الشعار'],1],
+        ['مؤشر KPI الجيد يجب أن يكون…',['قابلًا للقياس ومرتبطًا بهدف','رقمًا كبيرًا فقط','سريًا عن الفريق'],0],
+        ['خارطة الطريق تُستخدم لـ…',['تحديد أولويات المزايا عبر الزمن','حساب الرواتب','تصميم الواجهات'],0]]},
+ {id:2,title:'التسويق الرقمي وبناء العلامة',teacher:'أ. خالد المنصوري',level:'متوسط',icon:'📣',bg:'linear-gradient(140deg,#fde68a,#f59e0b)',rate:4.8,students:'9,860',
+  lessons:[['أساسيات العلامة التجارية',890],['استراتيجية المحتوى',1210],['إعلانات منصات التواصل',1340],['تحليل الحملات وتحسينها',1060]],
+  quiz:[['أهم عنصر في العلامة التجارية؟',['الألوان فقط','الثقة والاتساق','عدد المتابعين'],1],
+        ['قياس نجاح الحملة يكون عبر…',['الانطباعات فقط','التحويلات والعائد','عدد المنشورات'],1]]},
+ {id:3,title:'تحليل البيانات لاتخاذ القرار',teacher:'د. سارة العنزي',level:'متقدم',icon:'📊',bg:'linear-gradient(140deg,#bbf7d0,#22c55e)',rate:5.0,students:'7,320',
+  lessons:[['تنظيف البيانات وتجهيزها',1180],['الإحصاء الوصفي عمليًا',1420],['لوحات مؤشرات تفاعلية',1275],['سرد القصة بالأرقام',940]],
+  quiz:[['أول خطوة قبل أي تحليل؟',['الرسم البياني','تنظيف البيانات والتحقق منها','النشر'],1],
+        ['الوسيط أفضل من المتوسط عندما…',['توجد قيم متطرفة','البيانات صغيرة','دائمًا'],0]]}];
+let done={1:[true,true,false,false,false],2:[true,false,false,false],3:[false,false,false,false]};
+let points=240, curCourse=null, curLesson=0, playing=false, pos=0, timer=null, answers={};
+const $=id=>document.getElementById(id);
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+function progress(c){const d=done[c.id].filter(Boolean).length;return Math.round(d/c.lessons.length*100)}
+function renderCatalog(){
+ $('grid').innerHTML=COURSES.map(c=>{const p=progress(c);return `<article class="course">
+  <div class="cover" style="background:${c.bg}"><span class="lvl">${c.level}</span>${c.icon}</div>
+  <div class="cbody"><h3>${c.title}</h3><span class="teacher">مع ${c.teacher}</span>
+  <div class="meta"><span>⭐ ${c.rate}</span><span>👥 ${c.students} طالب</span><span>🎬 ${c.lessons.length} دروس</span></div>
+  <div class="bar"><i style="width:${p}%"></i></div>
+  <div class="prow"><span>${p===100?'أكملت الدورة 🏆':p>0?'أكمل من حيث توقفت':'ابدأ التعلم'}</span><b>${p}%</b></div>
+  <button class="open ${p===100?'done':''}" onclick="openCourse(${c.id})">${p===100?'مراجعة الدورة':'دخول الدورة'} ←</button>
+  </div></article>`}).join('');
+ $('ms-lessons').textContent=Object.values(done).flat().filter(Boolean).length;
+ $('ms-points').textContent=points;
+}
+function openCourse(id){
+ curCourse=COURSES.find(c=>c.id===id);
+ curLesson=Math.max(0,done[id].findIndex(d=>!d));if(curLesson<0)curLesson=0;
+ $('catalog-view').style.display='none';$('player-view').style.display='block';
+ window.scrollTo({top:0});loadLesson(curLesson);renderQuiz();
+}
+function backToCatalog(){stopPlay();$('player-view').style.display='none';$('catalog-view').style.display='block';renderCatalog()}
+function loadLesson(i){
+ curLesson=i;pos=done[curCourse.id][i]?curCourse.lessons[i][1]*0.35:0;stopPlay();renderPlayer();
+}
+function renderPlayer(){
+ const c=curCourse,[title,dur]=c.lessons[curLesson];
+ $('stage-icon').textContent=c.icon;
+ $('stage-title').textContent=title;
+ $('stage-sub').textContent=c.title+' — الدرس '+(curLesson+1)+' من '+c.lessons.length;
+ $('t-dur').textContent=fmtT(dur);updateSeek();
+ $('lessons-title').textContent=c.title;
+ $('lessons-hint').textContent='مع '+c.teacher+' · أكمل الدروس واجمع النقاط';
+ const p=progress(c);$('course-bar').style.width=p+'%';$('course-pct').textContent=p+'%';
+ $('lesson-list').innerHTML=c.lessons.map((l,i)=>`<button class="lesson ${done[c.id][i]?'done':''} ${i===curLesson?'current':''}" onclick="loadLesson(${i})">
+  <span class="st">${done[c.id][i]?'✓':(i===curLesson?'▶':i+1)}</span><span>${l[0]}</span><small dir="ltr">${fmtT(l[1])}</small></button>`).join('');
+}
+function updateSeek(){
+ const dur=curCourse.lessons[curLesson][1];
+ $('seek-fill').style.width=Math.min(100,pos/dur*100)+'%';
+ $('t-cur').textContent=fmtT(pos);
+}
+function togglePlay(){playing?stopPlay():startPlay()}
+function startPlay(){
+ playing=true;$('bigplay').textContent='⏸';$('playbtn').textContent='⏸ إيقاف مؤقت';
+ clearInterval(timer);
+ timer=setInterval(()=>{pos+=5;const dur=curCourse.lessons[curLesson][1];
+  if(pos>=dur){pos=dur;stopPlay();completeLesson(true)}updateSeek()},300);
+}
+function stopPlay(){playing=false;clearInterval(timer);
+ const bp=$('bigplay');if(bp)bp.textContent='▶';const pb=$('playbtn');if(pb)pb.textContent='▶ تشغيل'}
+function skip(s){pos=Math.min(curCourse.lessons[curLesson][1],pos+s);updateSeek()}
+function seekTo(e){
+ const r=$('seek').getBoundingClientRect();
+ const ratio=1-(e.clientX-r.left)/r.width;
+ pos=Math.max(0,Math.min(1,ratio))*curCourse.lessons[curLesson][1];updateSeek();
+}
+function completeLesson(auto){
+ const c=curCourse;
+ if(!done[c.id][curLesson]){
+  done[c.id][curLesson]=true;points+=50;
+  toast(progress(c)===100?'🏆 مبروك! أكملت الدورة كاملة وحصلت على شهادة الإتمام':'✅ أحسنت! أكملت الدرس وحصلت على 50 نقطة');
+ }else if(!auto)toast('هذا الدرس مكتمل من قبل ✓');
+ renderPlayer();
+}
+function nextLesson(){
+ if(curLesson<curCourse.lessons.length-1)loadLesson(curLesson+1);
+ else toast('🎓 هذا آخر درس — جرّب الاختبار أسفل المشغل');
+}
+function renderQuiz(){
+ answers={};
+ $('quiz').innerHTML=`<h3>📝 اختبار نهاية الدورة</h3><p class="hint">أجب عن الأسئلة ثم اضغط «تصحيح» لترى نتيجتك فورًا.</p>`+
+ curCourse.quiz.map((q,qi)=>`<div class="q"><b>${qi+1}. ${q[0]}</b>`+
+  q[1].map((o,oi)=>`<button class="opt" id="opt-${qi}-${oi}" onclick="pick(${qi},${oi})">${o}</button>`).join('')+'</div>').join('')+
+ `<button class="open" style="width:100%" onclick="grade()">تصحيح الاختبار ✓</button>
+  <div class="score" id="score"></div>`;
+}
+function pick(qi,oi){
+ answers[qi]=oi;
+ curCourse.quiz[qi][1].forEach((_,i)=>$('opt-'+qi+'-'+i).classList.toggle('sel',i===oi));
+}
+function grade(){
+ const qs=curCourse.quiz;
+ if(Object.keys(answers).length<qs.length){toast('⚠️ أجب عن كل الأسئلة أولًا');return}
+ let score=0;
+ qs.forEach((q,qi)=>{const right=q[2];if(answers[qi]===right)score++;
+  q[1].forEach((_,oi)=>{const el=$('opt-'+qi+'-'+oi);el.classList.remove('sel');
+   if(oi===right)el.classList.add('right');else if(oi===answers[qi])el.classList.add('wrong')})});
+ const pct=Math.round(score/qs.length*100),box=$('score');
+ box.style.display='block';
+ box.style.background=pct>=70?'#f0fdf4':'#fef2f2';box.style.color=pct>=70?'#15803d':'#b91c1c';
+ box.textContent=pct>=70?`🎉 نتيجتك ${score} من ${qs.length} (${pct}%) — ناجح! أُضيفت ${score*20} نقطة إلى رصيدك`
+                        :`نتيجتك ${score} من ${qs.length} (${pct}%) — راجع الدروس وحاول مجددًا`;
+ if(pct>=70){points+=score*20;toast('🏆 اجتزت الاختبار بنجاح')}
+}
+renderCatalog();
+</script></body></html>

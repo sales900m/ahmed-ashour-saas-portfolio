@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتش آر فلو — الموارد البشرية والرواتب</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Rubik,Tahoma,sans-serif;background:#14101f;color:#ece9f7;line-height:1.7}
+a{color:#c4b5fd;text-decoration:none;font-weight:700}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100dvh}
+aside{background:#1d1730;border-inline-end:1px solid #322a52;padding:24px 18px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;gap:11px;align-items:center;margin-bottom:26px}
+.logo-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-size:21px;color:#fff;font-weight:800}
+.logo b{font-size:19px;display:block;line-height:1.25}.logo small{color:#a79cc9;font-size:12px}
+.navbtn{font-family:inherit;text-align:right;cursor:pointer;border:0;background:none;color:#c9c2e4;padding:12px 15px;border-radius:13px;font-size:15px;font-weight:600;width:100%}
+.navbtn:hover{background:#2a2145}.navbtn.on{background:linear-gradient(120deg,#8b5cf6,#7c3aed);color:#fff}
+.navbtn .bdg{background:#ec4899;color:#fff;border-radius:99px;font-size:11px;padding:0 8px;margin-inline-start:6px}
+.back{margin-top:auto;border:1px solid #453a6e;text-align:center;padding:11px;border-radius:13px;color:#c4b5fd}
+main{padding:30px 34px;max-width:1060px;width:100%}
+main h1{font-size:27px}main .sub{color:#a79cc9;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:#1d1730;border:1px solid #322a52;border-radius:18px;padding:18px}
+.stat small{color:#a79cc9}.stat b{font-size:29px;display:block;line-height:1.35;background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select{font-family:inherit;font-size:14.5px;padding:11px 16px;border:1px solid #453a6e;border-radius:12px;background:#1d1730;color:#ece9f7}
+.toolbar input{flex:1;min-width:190px}
+.panel{background:#1d1730;border:1px solid #322a52;border-radius:20px;padding:22px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;text-align:right;border-bottom:1px solid #2a2145;font-size:14.5px;vertical-align:middle}
+th{color:#a79cc9;font-size:12.5px}
+.emp{display:flex;gap:11px;align-items:center}.ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.emp small{display:block;color:#a79cc9;line-height:1.4}
+.pill{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 11px;white-space:nowrap}
+.toggle{width:50px;height:27px;border-radius:99px;border:0;background:#453a6e;cursor:pointer;position:relative;transition:.25s;flex:none}
+.toggle:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.25s}
+.toggle.on{background:#22c55e}.toggle.on:after{transform:translateX(-23px)}
+.leave{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed #322a52;flex-wrap:wrap}
+.leave:last-child{border:0}.leave .info{flex:1;min-width:210px}.leave small{color:#a79cc9;display:block}
+.btn{font-family:inherit;cursor:pointer;border:0;border-radius:99px;padding:9px 20px;font-weight:800;font-size:13.5px}
+.btn-ok{background:#22c55e;color:#052e12}.btn-no{background:#3b1d2e;color:#fda4af;border:1px solid #7f1d3a}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+td input{width:92px;font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid #453a6e;border-radius:9px;background:#14101f;color:#ece9f7;text-align:center}
+.net{font-weight:800;color:#6ee7b7}
+.totalbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:linear-gradient(120deg,#2a1b4d,#3b1030);border:1px solid #5b21b6;border-radius:16px;padding:17px 20px;margin-top:16px;font-size:16px}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%) translateY(90px);background:#ece9f7;color:#241a45;padding:13px 26px;border-radius:99px;font-weight:800;transition:.35s;z-index:90;max-width:92vw;text-align:center;box-shadow:0 18px 40px #0008}
+.toast.show{transform:translateX(50%)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{margin:0}.navbtn{width:auto}.back{margin:0}main{padding:22px 16px}.stats{grid-template-columns:1fr 1fr}.panel{overflow-x:auto}}
+</style></head><body>
+<div class="layout">
+<aside>
+<div class="logo"><span class="logo-mark">إ</span><span><b>إتش آر فلو</b><small>HRFlow — موارد بشرية ورواتب</small></span></div>
+<button class="navbtn on" data-v="dir" onclick="show('dir')">👥 دليل الموظفين</button>
+<button class="navbtn" data-v="att" onclick="show('att')">🕘 حضور اليوم</button>
+<button class="navbtn" data-v="leave" onclick="show('leave')">🌴 طلبات الإجازة<span class="bdg" id="leave-bdg">3</span></button>
+<button class="navbtn" data-v="pay" onclick="show('pay')">💰 مسير الرواتب</button>
+<a class="back" href="../index.html">عودة لصفحة العمل</a>
+</aside>
+<main>
+<h1 id="page-title">دليل الموظفين</h1><p class="sub" id="page-sub">ابحث وصفِّ حسب القسم، وكل التغييرات تنعكس فورًا على المؤشرات.</p>
+<div class="stats">
+<div class="stat"><small>إجمالي الموظفين</small><b id="st-total">0</b></div>
+<div class="stat"><small>حاضرون اليوم</small><b id="st-present">0</b></div>
+<div class="stat"><small>طلبات إجازة معلّقة</small><b id="st-leave">0</b></div>
+<div class="stat"><small>إجمالي رواتب الشهر</small><b id="st-payroll">0</b></div>
+</div>
+
+<section id="view-dir">
+<div class="toolbar"><input id="q" placeholder="ابحث باسم الموظف أو المسمى…" oninput="renderDir()">
+<select id="dept" onchange="renderDir()"><option value="">كل الأقسام</option></select></div>
+<div class="panel"><table><thead><tr><th>الموظف</th><th>القسم</th><th>المدينة</th><th>تاريخ التعيين</th><th>حالة اليوم</th></tr></thead>
+<tbody id="dir-body"></tbody></table></div>
+</section>
+
+<section id="view-att" style="display:none">
+<div class="panel"><p style="color:#a79cc9;margin-bottom:8px">فعّل أو عطّل حضور كل موظف اليوم، وستتحدث المؤشرات مباشرة.</p>
+<table><thead><tr><th>الموظف</th><th>القسم</th><th>وقت الدخول</th><th>الحضور</th></tr></thead>
+<tbody id="att-body"></tbody></table></div>
+</section>
+
+<section id="view-leave" style="display:none">
+<div class="panel" id="leave-list"></div>
+</section>
+
+<section id="view-pay" style="display:none">
+<div class="panel"><p style="color:#a79cc9;margin-bottom:10px">عدّل البدلات أو الاستقطاعات لأي موظف وسيُعاد حساب صافي الراتب والإجمالي لحظيًا.</p>
+<table><thead><tr><th>الموظف</th><th>الأساسي</th><th>البدلات</th><th>الاستقطاعات</th><th>الصافي</th></tr></thead>
+<tbody id="pay-body"></tbody></table>
+<div class="totalbar"><span>إجمالي مسير رواتب هذا الشهر</span><b id="pay-total" class="money"></b></div></div>
+</section>
+</main></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const COLORS=['#8b5cf6','#ec4899','#06b6d4','#f59e0b','#22c55e','#f43f5e','#3b82f6','#a855f7'];
+let employees=[
+ {name:'سارة القحطاني',role:'مديرة منتج',dept:'المنتج',city:'الرياض',hired:'2021',base:18500,allow:3200,deduct:1450,present:true,inTime:'08:02'},
+ {name:'محمد الشهري',role:'مهندس برمجيات أول',dept:'الهندسة',city:'الرياض',hired:'2020',base:16200,allow:2800,deduct:1260,present:true,inTime:'08:15'},
+ {name:'نورة الدوسري',role:'مصممة تجربة مستخدم',dept:'المنتج',city:'جدة',hired:'2022',base:14800,allow:2400,deduct:1150,present:true,inTime:'08:47'},
+ {name:'فهد المطيري',role:'محاسب أول',dept:'المالية',city:'الدمام',hired:'2019',base:11400,allow:1900,deduct:890,present:false,inTime:'—'},
+ {name:'ريم الحربي',role:'مديرة تسويق',dept:'التسويق',city:'الرياض',hired:'2021',base:15700,allow:3600,deduct:1230,present:true,inTime:'07:58'},
+ {name:'خالد العنزي',role:'مهندس دعم فني',dept:'الهندسة',city:'الخبر',hired:'2023',base:9800,allow:1500,deduct:760,present:true,inTime:'08:31'},
+ {name:'لمى الزهراني',role:'أخصائية موارد بشرية',dept:'الموارد البشرية',city:'جدة',hired:'2022',base:10600,allow:1700,deduct:830,present:false,inTime:'—'},
+ {name:'عبدالرحمن السبيعي',role:'مدير مبيعات',dept:'المبيعات',city:'الرياض',hired:'2018',base:19900,allow:5400,deduct:1560,present:true,inTime:'08:05'}];
+let leaves=[
+ {id:1,emp:'فهد المطيري',type:'إجازة سنوية',from:'الأحد القادم',days:5,reason:'سفر عائلي',status:'pending'},
+ {id:2,emp:'لمى الزهراني',type:'إجازة مرضية',from:'اليوم',days:2,reason:'مراجعة طبية',status:'pending'},
+ {id:3,emp:'نورة الدوسري',type:'إجازة سنوية',from:'بعد أسبوعين',days:10,reason:'رحلة خارجية',status:'pending'},
+ {id:4,emp:'خالد العنزي',type:'إذن خروج مبكر',from:'الخميس',days:1,reason:'موعد رسمي',status:'approved'}];
+const TITLES={dir:['دليل الموظفين','ابحث وصفِّ حسب القسم، وكل التغييرات تنعكس فورًا على المؤشرات.'],
+ att:['حضور اليوم','سجّل حضور فريقك بضغطة واحدة.'],
+ leave:['طلبات الإجازة','راجع الطلبات المعلّقة واعتمدها أو ارفضها.'],
+ pay:['مسير الرواتب','بدلات واستقطاعات قابلة للتعديل مع حساب فوري للصافي.']};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const net=e=>e.base+e.allow-e.deduct;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+function show(v){
+ for(const k of['dir','att','leave','pay'])$('view-'+k).style.display=k===v?'block':'none';
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('page-title').textContent=TITLES[v][0];$('page-sub').textContent=TITLES[v][1];
+}
+function empCell(e,i){return `<span class="emp"><span class="ava" style="background:${COLORS[i%8]}">${e.name[0]}</span><span><b>${e.name}</b><small>${e.role}</small></span></span>`}
+function statusPill(e){return e.present?'<span class="pill" style="background:#14532d;color:#86efac">حاضر</span>':'<span class="pill" style="background:#3b1d2e;color:#fda4af">غائب / إجازة</span>'}
+function renderDir(){
+ const q=$('q').value.trim(),dept=$('dept').value;
+ const rows=employees.map((e,i)=>[e,i]).filter(([e])=>(!dept||e.dept===dept)&&(!q||e.name.includes(q)||e.role.includes(q)));
+ $('dir-body').innerHTML=rows.length?rows.map(([e,i])=>`<tr><td>${empCell(e,i)}</td><td>${e.dept}</td><td>${e.city}</td><td>${e.hired}</td><td>${statusPill(e)}</td></tr>`).join('')
+ :'<tr><td colspan="5" style="text-align:center;color:#a79cc9;padding:34px">لا يوجد موظفون مطابقون</td></tr>';
+}
+function renderAtt(){
+ $('att-body').innerHTML=employees.map((e,i)=>`<tr><td>${empCell(e,i)}</td><td>${e.dept}</td>
+ <td dir="ltr" style="text-align:right">${e.present?e.inTime:'—'}</td>
+ <td><button class="toggle ${e.present?'on':''}" onclick="toggleAtt(${i})" aria-label="حضور ${e.name}"></button>
+ <span style="margin-inline-start:9px">${e.present?'حاضر':'غائب'}</span></td></tr>`).join('');
+}
+function toggleAtt(i){
+ const e=employees[i];e.present=!e.present;
+ if(e.present&&e.inTime==='—')e.inTime='09:0'+Math.floor(Math.random()*9);
+ renderAll();
+ toast(e.present?`✅ سُجّل حضور ${e.name} الساعة ${e.inTime}`:`🌴 سُجّل غياب ${e.name} اليوم`);
+}
+function renderLeave(){
+ const labels={pending:['بانتظار الاعتماد','#453a6e','#c4b5fd'],approved:['معتمدة ✓','#14532d','#86efac'],rejected:['مرفوضة','#3b1d2e','#fda4af']};
+ $('leave-list').innerHTML=leaves.map(l=>{const[txt,bg,fg]=labels[l.status];const i=employees.findIndex(e=>e.name===l.emp);
+  return `<div class="leave"><span class="ava" style="background:${COLORS[Math.max(i,0)%8]}">${l.emp[0]}</span>
+  <div class="info"><b>${l.emp}</b> — ${l.type}
+  <small>ابتداءً من ${l.from} · ${l.days} ${l.days===1?'يوم':'أيام'} · ${l.reason}</small></div>
+  <span class="pill" style="background:${bg};color:${fg}">${txt}</span>
+  ${l.status==='pending'?`<button class="btn btn-ok" onclick="decide(${l.id},'approved')">اعتماد</button>
+  <button class="btn btn-no" onclick="decide(${l.id},'rejected')">رفض</button>`:''}</div>`}).join('');
+ const pending=leaves.filter(l=>l.status==='pending').length;
+ $('leave-bdg').textContent=pending;$('leave-bdg').style.display=pending?'inline-block':'none';
+}
+function decide(id,status){
+ const l=leaves.find(x=>x.id===id);l.status=status;
+ if(status==='approved'){const e=employees.find(x=>x.name===l.emp);if(e&&l.from==='اليوم')e.present=false}
+ renderAll();
+ toast(status==='approved'?`✅ اعتُمدت إجازة ${l.emp} وأُشعر الموظف`:`❌ رُفض طلب إجازة ${l.emp} مع إشعاره بالسبب`);
+}
+function renderPay(){
+ $('pay-body').innerHTML=employees.map((e,i)=>`<tr><td>${empCell(e,i)}</td>
+ <td class="money">${fmt(e.base)} ر.س</td>
+ <td><input type="number" min="0" value="${e.allow}" onchange="editPay(${i},'allow',this.value)"></td>
+ <td><input type="number" min="0" value="${e.deduct}" onchange="editPay(${i},'deduct',this.value)"></td>
+ <td class="money net" id="net-${i}">${fmt(net(e))} ر.س</td></tr>`).join('');
+ $('pay-total').textContent=fmt(employees.reduce((s,e)=>s+net(e),0))+' ر.س';
+}
+function editPay(i,field,val){
+ const v=Math.max(0,parseInt(val)||0);employees[i][field]=v;
+ $('net-'+i).textContent=fmt(net(employees[i]))+' ر.س';
+ $('pay-total').textContent=fmt(employees.reduce((s,e)=>s+net(e),0))+' ر.س';
+ renderStats();
+ toast(`💰 حُدّث ${field==='allow'?'بدلات':'استقطاعات'} ${employees[i].name} — الصافي الآن ${fmt(net(employees[i]))} ر.س`);
+}
+function renderStats(){
+ $('st-total').textContent=employees.length;
+ $('st-present').textContent=employees.filter(e=>e.present).length+' / '+employees.length;
+ $('st-leave').textContent=leaves.filter(l=>l.status==='pending').length;
+ $('st-payroll').textContent=fmt(employees.reduce((s,e)=>s+net(e),0))+' ر.س';
+}
+function renderAll(){renderDir();renderAtt();renderLeave();renderPay();renderStats()}
+$('dept').innerHTML='<option value="">كل الأقسام</option>'+[...new Set(employees.map(e=>e.dept))].map(d=>`<option>${d}</option>`).join('');
+renderAll();
+</script></body></html>

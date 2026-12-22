@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميدورا كلاود — إدارة العيادات</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:#eef7f6;color:#123332;line-height:1.7}
+a{color:#0d9488;text-decoration:none;font-weight:700}
+header{background:linear-gradient(120deg,#0f766e,#14b8a6);color:#fff;padding:16px 0;box-shadow:0 10px 30px #0f766e33}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center}.logo-mark{width:46px;height:46px;border-radius:14px;background:#fff;color:#0f766e;display:grid;place-items:center;font-size:24px;font-weight:900}
+.logo b{font-size:21px;display:block;line-height:1.25}.logo small{opacity:.85}
+.back{background:#ffffff22;color:#fff;padding:8px 18px;border-radius:99px;border:1px solid #ffffff55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.stat{background:#fff;border:1px solid #cdeae5;border-radius:18px;padding:18px;box-shadow:0 8px 24px #0f766e12}
+.stat small{color:#5b7a76}.stat b{font-size:30px;display:block;color:#0f766e;line-height:1.3}
+.tabs{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button,.daybtn{font-family:inherit;cursor:pointer;border:1px solid #bfe3dd;background:#fff;color:#38635e;padding:9px 20px;border-radius:99px;font-weight:700}
+.tabs button.on,.daybtn.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.panel{background:#fff;border:1px solid #cdeae5;border-radius:20px;padding:22px;box-shadow:0 12px 32px #0f766e10;margin-bottom:26px}
+.panel h2{font-size:20px;margin-bottom:4px}.hint{color:#5b7a76;font-size:14px;margin-bottom:16px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cal{display:grid;grid-template-columns:74px repeat(4,1fr);gap:8px;overflow-x:auto}
+.cal .hd{font-weight:800;text-align:center;padding:10px 6px;background:#e6f4f1;border-radius:12px;font-size:14px}
+.cal .hd small{display:block;color:#0d9488;font-weight:600}
+.time{color:#5b7a76;font-weight:700;text-align:center;padding:14px 2px;font-size:13.5px}
+.slot{min-height:64px;border-radius:12px;border:1.5px dashed #bfe3dd;background:#f7fcfb;cursor:pointer;padding:8px 10px;font-size:12.5px;transition:.2s;min-width:128px}
+.slot:hover{border-color:#14b8a6;background:#ecfdf9}
+.slot.free{color:#7aa39d;display:grid;place-items:center;font-weight:700}
+.slot.booked{border-style:solid;cursor:pointer;color:#123332}
+.slot.booked b{display:block;font-size:13.5px;line-height:1.5}
+.slot.booked small{opacity:.75}
+.search{width:100%;font-family:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #bfe3dd;border-radius:13px;margin-bottom:14px;background:#fbfefe}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #e2f0ed;font-size:14.5px}
+th{color:#5b7a76;font-size:13px}
+.pill{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 11px}
+.modal-bg{position:fixed;inset:0;background:#0b2e2acc;backdrop-filter:blur(4px);display:none;place-items:center;z-index:60;padding:18px}
+.modal-bg.open{display:grid}
+.modal{background:#fff;border-radius:22px;padding:28px;width:min(440px,100%);box-shadow:0 30px 70px #0006}
+.modal h3{font-size:20px;margin-bottom:4px}.modal p{color:#5b7a76;font-size:14px;margin-bottom:16px}
+.modal label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+.modal input,.modal select{width:100%;font-family:inherit;font-size:15px;padding:11px 14px;border:1.5px solid #bfe3dd;border-radius:12px}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;font-family:inherit;cursor:pointer;border:0;border-radius:99px;padding:12px;font-weight:800;font-size:15px}
+.btn-p{background:#0f766e;color:#fff}.btn-g{background:#e6f4f1;color:#0f766e}.btn-danger{background:#fef2f2;color:#dc2626}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%) translateY(90px);background:#123332;color:#fff;padding:13px 26px;border-radius:99px;font-weight:700;box-shadow:0 18px 40px #0005;transition:.35s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(50%)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap nav">
+<div class="logo"><span class="logo-mark">✚</span><span><b>ميدورا كلاود</b><small>إدارة العيادات والمجمعات الطبية — فرع الياسمين</small></span></div>
+<a class="back" href="../index.html">عودة لصفحة العمل</a>
+</div></header>
+<main class="wrap">
+<div class="stats">
+<div class="stat"><small>حجوزات اليوم المحدد</small><b id="st-bookings">0</b></div>
+<div class="stat"><small>نسبة إشغال العيادات</small><b id="st-occ">0%</b></div>
+<div class="stat"><small>مرضى مسجلون</small><b id="st-patients">0</b></div>
+<div class="stat"><small>أطباء مناوبون</small><b>4</b></div>
+</div>
+<div class="tabs">
+<button id="tab-cal" class="on" onclick="showTab('cal')">📅 جدول المواعيد</button>
+<button id="tab-pat" onclick="showTab('pat')">🗂 ملفات المرضى</button>
+</div>
+
+<section class="panel" id="view-cal">
+<h2>جدول المواعيد</h2><p class="hint">اضغط أي خانة فارغة لحجز موعد، واضغط موعدًا قائمًا لإلغائه أو إعادة جدولته.</p>
+<div class="days" id="days"></div>
+<div class="cal" id="cal"></div>
+</section>
+
+<section class="panel" id="view-pat" style="display:none">
+<h2>ملفات المرضى</h2><p class="hint">ابحث بالاسم أو رقم الملف، واضغط «حجز» لحجز موعد سريع للمريض.</p>
+<input class="search" id="pat-search" placeholder="ابحث عن مريض…" oninput="renderPatients()">
+<table><thead><tr><th>المريض</th><th>رقم الملف</th><th>آخر زيارة</th><th>الطبيب المعالج</th><th>الحالة</th><th></th></tr></thead>
+<tbody id="pat-body"></tbody></table>
+</section>
+</main>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DOCTORS=[
+ {id:'sara',name:'د. سارة العتيبي',spec:'طب عام',color:'#0d9488'},
+ {id:'khaled',name:'د. خالد الشمري',spec:'أسنان',color:'#0284c7'},
+ {id:'mona',name:'د. منى الحربي',spec:'جلدية',color:'#d97706'},
+ {id:'omar',name:'د. عمر فاروق',spec:'عيون',color:'#7c3aed'}];
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const TIMES=['09:00','10:00','11:00','12:00','13:00','14:00','15:00'];
+const SERVICES=['كشف عام','متابعة','تنظيف أسنان','فحص نظر','جلسة جلدية','تحاليل وفحوصات'];
+let day=2, seq=100;
+let bookings=[
+ {id:1,day:2,doc:'sara',time:'09:00',patient:'أحمد الغامدي',service:'كشف عام'},
+ {id:2,day:2,doc:'sara',time:'10:00',patient:'ريم القحطاني',service:'متابعة'},
+ {id:3,day:2,doc:'khaled',time:'09:00',patient:'فيصل الدوسري',service:'تنظيف أسنان'},
+ {id:4,day:2,doc:'mona',time:'11:00',patient:'نورة السبيعي',service:'جلسة جلدية'},
+ {id:5,day:2,doc:'omar',time:'12:00',patient:'عبدالله المطيري',service:'فحص نظر'},
+ {id:6,day:2,doc:'khaled',time:'13:00',patient:'هند الزهراني',service:'متابعة'},
+ {id:7,day:1,doc:'sara',time:'09:00',patient:'سارة العنزي',service:'تحاليل وفحوصات'},
+ {id:8,day:3,doc:'mona',time:'10:00',patient:'لمى الشهراني',service:'جلسة جلدية'},
+ {id:9,day:2,doc:'omar',time:'09:00',patient:'يوسف الحربي',service:'فحص نظر'},
+ {id:10,day:2,doc:'mona',time:'14:00',patient:'دانة القحطاني',service:'متابعة'}];
+let patients=[
+ ['أحمد الغامدي','P-1042','قبل أسبوع','د. سارة العتيبي','نشط'],
+ ['ريم القحطاني','P-2210','قبل 3 أيام','د. سارة العتيبي','نشط'],
+ ['فيصل الدوسري','P-0877','قبل شهر','د. خالد الشمري','نشط'],
+ ['نورة السبيعي','P-3301','أمس','د. منى الحربي','متابعة'],
+ ['عبدالله المطيري','P-1190','قبل أسبوعين','د. عمر فاروق','نشط'],
+ ['هند الزهراني','P-2455','قبل 5 أيام','د. خالد الشمري','متابعة'],
+ ['سارة العنزي','P-3018','قبل شهرين','د. سارة العتيبي','نشط'],
+ ['لمى الشهراني','P-2764','قبل 4 أيام','د. منى الحربي','نشط']];
+
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+function showTab(v){$('view-cal').style.display=v==='cal'?'block':'none';$('view-pat').style.display=v==='pat'?'block':'none';
+ $('tab-cal').classList.toggle('on',v==='cal');$('tab-pat').classList.toggle('on',v==='pat')}
+function renderDays(){$('days').innerHTML=DAYS.map((d,i)=>`<button class="daybtn ${i===day?'on':''}" onclick="day=${i};render()">${d}</button>`).join('')}
+function renderCal(){
+ let h='<div></div>'+DOCTORS.map(d=>`<div class="hd">${d.name}<small>${d.spec}</small></div>`).join('');
+ for(const time of TIMES){
+  h+=`<div class="time" dir="ltr">${time}</div>`;
+  for(const doc of DOCTORS){
+   const b=bookings.find(x=>x.day===day&&x.doc===doc.id&&x.time===time);
+   h+=b?`<div class="slot booked" style="background:${doc.color}14;border-color:${doc.color}66" onclick="openBooking(${b.id})"><b>${b.patient}</b><small>${b.service}</small></div>`
+       :`<div class="slot free" onclick="openBook('${doc.id}','${time}')">+ حجز</div>`;
+  }
+ }
+ $('cal').innerHTML=h;
+}
+function renderStats(){
+ const today=bookings.filter(b=>b.day===day).length;
+ $('st-bookings').textContent=today;
+ $('st-occ').textContent=Math.round(today/(DOCTORS.length*TIMES.length)*100)+'%';
+ $('st-patients').textContent=patients.length;
+}
+function renderPatients(){
+ const q=$('pat-search').value.trim();
+ const rows=patients.filter(p=>!q||p[0].includes(q)||p[1].toLowerCase().includes(q.toLowerCase()));
+ $('pat-body').innerHTML=rows.length?rows.map(p=>`<tr><td><b>${p[0]}</b></td><td dir="ltr">${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td>
+ <td><span class="pill" style="background:${p[4]==='نشط'?'#ccfbf1':'#fef3c7'};color:${p[4]==='نشط'?'#0f766e':'#92400e'}">${p[4]}</span></td>
+ <td><a href="#" onclick="quickBook('${p[0]}');return false">حجز موعد</a></td></tr>`).join('')
+ :'<tr><td colspan="6" style="text-align:center;color:#5b7a76">لا توجد نتائج مطابقة</td></tr>';
+}
+function render(){renderDays();renderCal();renderStats();renderPatients()}
+function openModal(html){$('modal').innerHTML=html;$('modal-bg').classList.add('open')}
+function closeModal(){$('modal-bg').classList.remove('open')}
+$('modal-bg').addEventListener('click',e=>{if(e.target.id==='modal-bg')closeModal()});
+
+function openBook(docId,time,prefill=''){
+ const doc=DOCTORS.find(d=>d.id===docId);
+ openModal(`<h3>حجز موعد جديد</h3><p>${doc.name} (${doc.spec}) — ${DAYS[day]} الساعة <span dir="ltr">${time}</span></p>
+ <label>اسم المريض</label><input id="f-patient" value="${prefill}" placeholder="مثال: محمد العتيبي">
+ <label>الخدمة</label><select id="f-service">${SERVICES.map(s=>`<option>${s}</option>`).join('')}</select>
+ <div class="btns"><button class="btn btn-g" onclick="closeModal()">إلغاء</button>
+ <button class="btn btn-p" onclick="confirmBook('${docId}','${time}')">تأكيد الحجز</button></div>`);
+ setTimeout(()=>$('f-patient').focus(),50);
+}
+function confirmBook(docId,time){
+ const name=$('f-patient').value.trim();
+ if(!name){toast('⚠️ فضلًا أدخل اسم المريض');return}
+ bookings.push({id:++seq,day,doc:docId,time,patient:name,service:$('f-service').value});
+ if(!patients.some(p=>p[0]===name))patients.unshift([name,'P-'+(3400+seq),'اليوم',DOCTORS.find(d=>d.id===docId).name,'نشط']);
+ closeModal();render();
+ toast(`✅ تم حجز موعد ${name} — ${DAYS[day]} ${time}، وأُرسل تذكير للمريض`);
+}
+function openBooking(id){
+ const b=bookings.find(x=>x.id===id),doc=DOCTORS.find(d=>d.id===b.doc);
+ const free=TIMES.filter(t=>!bookings.some(x=>x.day===day&&x.doc===b.doc&&x.time===t));
+ openModal(`<h3>${b.patient}</h3><p>${b.service} مع ${doc.name} — ${DAYS[day]} الساعة <span dir="ltr">${b.time}</span></p>
+ <label>إعادة جدولة إلى</label><select id="f-newtime">${free.length?free.map(t=>`<option>${t}</option>`).join(''):'<option value="">لا توجد خانات فارغة</option>'}</select>
+ <div class="btns"><button class="btn btn-danger" onclick="cancelBooking(${id})">إلغاء الموعد</button>
+ <button class="btn btn-p" onclick="reschedule(${id})">إعادة الجدولة</button></div>`);
+}
+function cancelBooking(id){
+ const b=bookings.find(x=>x.id===id);
+ bookings=bookings.filter(x=>x.id!==id);closeModal();render();
+ toast(`🗑 أُلغي موعد ${b.patient} وأُشعر المريض برسالة نصية`);
+}
+function reschedule(id){
+ const t=$('f-newtime').value;if(!t){toast('⚠️ لا توجد خانات فارغة هذا اليوم');return}
+ const b=bookings.find(x=>x.id===id);b.time=t;closeModal();render();
+ toast(`🔁 نُقل موعد ${b.patient} إلى الساعة ${t}`);
+}
+function quickBook(name){
+ showTab('cal');
+ const slot=TIMES.map(t=>({t,doc:DOCTORS.find(d=>!bookings.some(x=>x.day===day&&x.doc===d.id&&x.time===t))})).find(s=>s.doc);
+ if(!slot){toast('⚠️ جدول اليوم ممتلئ بالكامل');return}
+ openBook(slot.doc.id,slot.t,name);
+}
+render();
+</script></body></html>

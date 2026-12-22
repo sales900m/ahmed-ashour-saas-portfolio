@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إستيت برو | EstatePro — عقارات فاخرة في المملكة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--em:#065f46;--em2:#047857;--em3:#10b981;--dark:#0b2e25;--sand:#f6f0e2;--sand2:#ede2c8;--gold:#c9a45c;--ink:#1c2b26;--mut:#64766d;--line:#e2d9c3;--card:#fffdf8;--r:18px}
+body{font-family:'Tajawal',sans-serif;background:var(--sand);color:var(--ink);line-height:1.65}
+h1,h2,h3,.serif{font-family:'Amiri',serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select{font-family:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,46,37,.97);color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--em3),var(--gold));display:grid;place-items:center;font-size:24px;box-shadow:0 6px 18px rgba(16,185,129,.4)}
+.logo b{font-family:'Amiri',serif;font-size:26px;line-height:1;display:block}
+.logo small{color:#a7d7c5;font-size:11px;letter-spacing:2px}
+nav.links{display:flex;gap:22px;margin-inline-start:auto;font-weight:700;font-size:15px}
+nav.links a{opacity:.88}nav.links a:hover{opacity:1;color:#6ee7b7}
+.back{border:1.5px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.back:hover{background:#fff;color:var(--dark)}
+.fav-chip{background:rgba(255,255,255,.12);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800}
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#0e7a5c 0,transparent 60%),radial-gradient(700px 380px at 5% 110%,#8a6d2f55 0,transparent 55%),linear-gradient(150deg,#0b2e25,#065f46 65%,#0a6b4f);color:#fff;padding:58px 0 46px;position:relative;overflow:hidden}
+.hero::after{content:"🏛️";position:absolute;left:2%;bottom:-30px;font-size:190px;opacity:.08}
+.eyebrow{color:#f0d48a;font-weight:800;letter-spacing:1px}
+.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.25;margin:8px 0}
+.hero h1 em{color:#6ee7b7;font-style:normal}
+.hero p{color:#d3e9de;max-width:640px;font-size:17px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 20px;text-align:center;min-width:118px}
+.stat b{font-size:24px;display:block;color:#f0d48a}
+.stat span{font-size:13px;color:#cfe6da}
+/* search strip */
+.searchbar{margin-top:30px;background:#fffdf8;color:var(--ink);border-radius:18px;padding:16px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative;z-index:2}
+.field label{font-size:12px;font-weight:800;color:var(--mut);display:block;margin-bottom:4px}
+.field input,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15px}
+.btn{background:linear-gradient(135deg,var(--em2),var(--em));color:#fff;padding:12px 24px;border-radius:12px;font-weight:900;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(6,95,70,.35)}
+.btn.gold{background:linear-gradient(135deg,#d9b96a,#b8913f)}
+/* layout */
+main{padding:34px 0 60px}
+.grid2{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 6px 20px rgba(90,70,20,.06)}
+.panel h3{font-size:22px;margin-bottom:14px;color:var(--dark)}
+.fgroup{margin-bottom:18px}
+.fgroup>label{font-weight:800;font-size:14px;display:flex;justify-content:space-between;margin-bottom:8px}
+.fgroup select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--em2)}
+.range-val{color:var(--em2);font-weight:900}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:7px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.pill.on{background:var(--em);color:#fff;border-color:var(--em)}
+.toggle{display:flex;align-items:center;justify-content:space-between;background:#eef7f2;border:1px solid #cde8da;border-radius:12px;padding:11px 14px;font-weight:800}
+.switch{width:50px;height:27px;border-radius:999px;background:#cbd5cf;position:relative;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch.on{background:var(--em2)}.switch.on::after{transform:translateX(-23px)}
+.reset{width:100%;background:#fff;border:1.5px dashed #c4b48a;color:#8a6d2f;padding:11px;border-radius:12px;font-weight:900}
+/* map */
+.mapbox{background:linear-gradient(160deg,#e9f3ec,#f6efdb);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:20px;box-shadow:0 6px 20px rgba(90,70,20,.06)}
+.maphead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.maphead h3{font-size:21px}.maphead span{color:var(--mut);font-size:13px;font-weight:700}
+.mapwrap{position:relative}
+.mapwrap svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--em);color:#fff;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(6,95,70,.45);transition:.18s;z-index:3}
+.pin::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--em)}
+.pin:hover{transform:translate(-50%,-112%) scale(1.08);background:var(--gold);color:#2c2105}
+.pin:hover::after{border-top-color:var(--gold)}
+.pin.hl{background:#dc2626;transform:translate(-50%,-112%) scale(1.14);z-index:5}
+.pin.hl::after{border-top-color:#dc2626}
+/* cards */
+.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.results-head h2{font-size:28px}
+.count{background:var(--em);color:#fff;padding:4px 14px;border-radius:999px;font-weight:900;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.22s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,46,37,.16)}
+.card.hl{outline:3px solid #dc2626;outline-offset:2px}
+.thumb{height:158px;position:relative;display:grid;place-items:center;font-size:74px}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(300px 120px at 50% 0,rgba(255,255,255,.35),transparent)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(11,46,37,.85);color:#f0d48a;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:900;z-index:2}
+.heart{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);font-size:18px;z-index:2;display:grid;place-items:center;transition:.15s}
+.heart:hover{transform:scale(1.12)}
+.cbody{padding:16px}
+.cbody h4{font-family:'Amiri',serif;font-size:20px;line-height:1.35}
+.loc{color:var(--mut);font-size:13.5px;font-weight:700}
+.price{color:var(--em2);font-size:22px;font-weight:900;margin:6px 0}
+.price small{font-size:13px;color:var(--mut)}
+.specs{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:11px;font-size:14px;font-weight:700;color:#40534a;flex-wrap:wrap}
+.empty{text-align:center;padding:56px 20px;background:var(--card);border:1.5px dashed #cbbd93;border-radius:var(--r)}
+.empty .big{font-size:56px}.empty h3{font-size:24px;margin:8px 0}.empty p{color:var(--mut);margin-bottom:16px}
+/* mortgage */
+.mort{margin-top:26px;background:linear-gradient(150deg,#0b2e25,#065f46);color:#fff;border-radius:22px;padding:28px}
+.mort h2{font-size:30px}.mort p{color:#cfe6da}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:18px}
+.mgrid label{font-size:13px;font-weight:800;color:#a7d7c5;display:block;margin-bottom:5px}
+.mgrid input{width:100%;padding:12px;border-radius:11px;border:none;font-size:16px;font-weight:700}
+.mout{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px;text-align:center}
+.mout b{font-size:34px;color:#f0d48a;display:block}
+.mout span{color:#cfe6da;font-size:13.5px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(8,30,24,.66);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 14px}
+.overlay.open{display:flex}
+.modal{background:#fffdf8;border-radius:22px;max-width:860px;width:100%;overflow:hidden;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
+.mthumb{height:230px;display:grid;place-items:center;font-size:110px;position:relative}
+.x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);font-size:18px;font-weight:900;z-index:2}
+.mbody{padding:24px 26px 28px}
+.mbody h2{font-size:30px;line-height:1.3}
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:11px;margin:16px 0}
+.spec{background:#f1ead6;border-radius:13px;padding:11px;text-align:center}
+.spec b{display:block;font-size:18px;color:var(--dark)}.spec span{font-size:12.5px;color:var(--mut);font-weight:700}
+.feats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+.feat{background:#e6f4ec;color:var(--em);border:1px solid #bfe3d2;padding:5px 13px;border-radius:999px;font-weight:800;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.subbox{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.subbox h3{font-size:21px;margin-bottom:12px}
+.subbox .field{margin-bottom:11px}
+.err{color:#dc2626;font-size:12.5px;font-weight:700;min-height:16px}
+footer{background:var(--dark);color:#bcd8cb;padding:34px 0;text-align:center}
+footer .serif{color:#fff;font-size:24px}
+/* toast */
+#toasts{position:fixed;bottom:22px;inset-inline-start:22px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--dark);color:#fff;padding:14px 20px;border-radius:14px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.3);border-inline-start:5px solid var(--em3);animation:pop .25s;max-width:360px}
+.toast b{color:#f0d48a}
+@media(max-width:920px){.grid2{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr 1fr}nav.links{display:none}.two{grid-template-columns:1fr}}
+@media(max-width:540px){.searchbar{grid-template-columns:1fr}.hero{padding:40px 0 34px}.back{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><span class="logo-mark">🏡</span><span><b>إستيت برو</b><small>ESTATEPRO</small></span></a>
+  <nav class="links"><a href="#listings">العقارات</a><a href="#mapSec">الخريطة</a><a href="#mortgage">حاسبة التمويل</a></nav>
+  <button class="fav-chip" id="favChip">🤍 المفضلة (0)</button>
+  <a class="back" href="../index.html">عودة لصفحة العمل</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">✦ منصّة العقارات الفاخرة في المملكة العربية السعودية</div>
+  <h1>بيتك القادم يبدأ من هنا،<br>حيث <em>الفخامة</em> تلتقي بالموقع المثالي</h1>
+  <p>فلل وشقق ودوبلكس وأراضٍ مختارة بعناية في الرياض وجدة والدمام والخبر — تصفّح على الخريطة، قارن الأسعار، واحجز معاينتك في دقيقة.</p>
+  <div class="stats">
+    <div class="stat"><b id="stCount">10</b><span>عقار متاح الآن</span></div>
+    <div class="stat"><b>4</b><span>مدن رئيسية</span></div>
+    <div class="stat"><b>98%</b><span>رضا عملائنا</span></div>
+    <div class="stat"><b>15+</b><span>عامًا من الخبرة</span></div>
+  </div>
+  <form class="searchbar" id="searchForm">
+    <div class="field"><label>ابحث بالاسم أو الحي</label><input id="q" type="text" placeholder="مثال: الياسمين، فيلا، أبحر…"></div>
+    <div class="field"><label>المدينة</label><select id="qCity"><option value="">كل المدن</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>الخبر</option></select></div>
+    <div class="field"><label>النوع</label><select id="qType"><option value="">كل الأنواع</option><option>فيلا</option><option>شقة</option><option>دوبلكس</option><option>أرض</option></select></div>
+    <button class="btn" type="submit" style="align-self:end">🔍 ابحث الآن</button>
+  </form>
+</div></section>
+
+<main class="wrap">
+<div class="grid2">
+  <aside class="panel">
+    <h3>🎛️ تصفية النتائج</h3>
+    <div class="fgroup"><label>المدينة</label>
+      <select id="fCity"><option value="">كل المدن</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>الخبر</option></select></div>
+    <div class="fgroup"><label>نوع العقار</label>
+      <select id="fType"><option value="">كل الأنواع</option><option>فيلا</option><option>شقة</option><option>دوبلكس</option><option>أرض</option></select></div>
+    <div class="fgroup"><label>الحد الأقصى للسعر <span class="range-val" id="priceVal"></span></label>
+      <input type="range" id="fPrice" min="500000" max="9000000" step="100000" value="9000000">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);font-weight:700"><span>٥٠٠ ألف</span><span>٩ ملايين</span></div></div>
+    <div class="fgroup"><label>الحد الأدنى لغرف النوم</label>
+      <div class="pills" id="roomPills">
+        <button class="pill on" data-rooms="0">الكل</button><button class="pill" data-rooms="2">2+</button>
+        <button class="pill" data-rooms="3">3+</button><button class="pill" data-rooms="4">4+</button><button class="pill" data-rooms="5">5+</button>
+      </div></div>
+    <div class="fgroup"><div class="toggle"><span>❤️ المفضلة فقط</span><button class="switch" id="favOnly" aria-label="المفضلة فقط"></button></div></div>
+    <button class="reset" id="resetBtn">↺ إعادة تعيين كل الفلاتر</button>
+    <div style="margin-top:18px;background:#f1ead6;border-radius:13px;padding:14px;font-size:14px">
+      <b class="serif" style="font-size:17px">💡 نصيحة المستشار</b>
+      <p style="color:#5c4d26">انقر أي دبّوس سعر على الخريطة لفتح تفاصيل العقار وحجز معاينة فورية.</p>
+    </div>
+  </aside>
+
+  <section id="listings">
+    <div class="mapbox" id="mapSec">
+      <div class="maphead"><h3>🗺️ خريطة العقارات</h3><span id="mapHint">الدبابيس تعكس نتائج التصفية الحالية</span></div>
+      <div class="mapwrap" id="mapWrap">
+        <svg viewBox="0 0 800 380" role="img" aria-label="خريطة مبسطة">
+          <rect width="800" height="380" fill="#eaf2ea"/>
+          <path d="M0,300 C160,260 260,330 420,290 C580,250 680,300 800,260 L800,380 L0,380 Z" fill="#d8ecd9"/>
+          <path d="M620,0 C660,90 640,180 700,260 C740,315 770,340 800,350 L800,0 Z" fill="#bfe0ea"/>
+          <path d="M0,90 C200,60 420,120 800,70" stroke="#fff" stroke-width="16" fill="none" opacity=".85"/>
+          <path d="M120,0 C160,140 120,260 190,380" stroke="#fff" stroke-width="13" fill="none" opacity=".8"/>
+          <path d="M380,0 C360,120 430,240 400,380" stroke="#fff" stroke-width="13" fill="none" opacity=".8"/>
+          <path d="M0,210 C260,180 520,230 800,190" stroke="#f3d98b" stroke-width="9" fill="none" opacity=".9"/>
+          <path d="M560,0 C540,130 600,250 570,380" stroke="#fff" stroke-width="11" fill="none" opacity=".75"/>
+          <g font-family="Tajawal" font-weight="800" fill="#47685a" font-size="15">
+            <text x="250" y="52">الرياض</text><text x="78" y="345">جدة</text>
+            <text x="668" y="120">الدمام</text><text x="688" y="205">الخبر</text>
+          </g>
+          <g fill="#9dc8ae" font-size="17"><text x="210" y="150">🌴</text><text x="470" y="90">🌴</text><text x="90" y="180">🌴</text><text x="520" y="300">🌳</text><text x="300" y="320">🌳</text></g>
+          <text x="742" y="70" font-size="20">🌊</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="results-head"><h2>العقارات المتاحة</h2><span class="count" id="count"></span></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="big">🔭</div><h3>لا توجد عقارات مطابقة</h3>
+      <p>جرّب توسيع نطاق السعر أو تغيير المدينة أو النوع.</p>
+      <button class="btn" id="emptyReset">إعادة تعيين الفلاتر</button>
+    </div>
+  </section>
+</div>
+
+<section class="mort" id="mortgage">
+  <h2>🧮 حاسبة التمويل العقاري</h2>
+  <p>قدّر قسطك الشهري لحظيًا — عدّل أي قيمة وسيتحدّث الحساب فورًا.</p>
+  <div class="mgrid">
+    <div><label>سعر العقار (ر.س)</label><input type="number" id="mPrice" value="2400000" min="0" step="10000"></div>
+    <div><label>الدفعة الأولى (%)</label><input type="number" id="mDown" value="20" min="0" max="90"></div>
+    <div><label>مدة التمويل (سنوات)</label><input type="number" id="mYears" value="25" min="1" max="30"></div>
+    <div><label>هامش الربح السنوي (%)</label><input type="number" id="mRate" value="4.5" min="0" step="0.1"></div>
+    <div class="mout"><span>القسط الشهري التقريبي</span><b id="mMonthly">—</b><span id="mDetail"></span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="serif">إستيت برو — EstatePro</div>
+  <p>الرياض · جدة · الدمام · الخبر &nbsp;|&nbsp; 📞 920001234 &nbsp;|&nbsp; ✉️ hello@estatepro.sa</p>
+  <p style="font-size:13px;opacity:.75;margin-top:6px">جميع الأسعار بالريال السعودي وقابلة للتحديث. حاسبة التمويل تقديرية ولا تُعد عرضًا ملزمًا.</p>
+</div></footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div id="toasts"></div>
+
+<script>
+var LISTINGS=[
+{id:1,name:"فيلا الياسمين الملكية",city:"الرياض",district:"حي الياسمين",type:"فيلا",price:4850000,rooms:6,baths:7,area:620,emoji:"🏰",grad:"linear-gradient(135deg,#065f46,#34d399)",x:36,y:30,desc:"فيلا ملكية بتصميم أندلسي حديث، مجلس خارجي مستقل وحديقة خلفية واسعة ومسبح خاص.",feats:["مسبح خاص","حديقة 180م²","مصعد داخلي","غرفة سائق","تكييف مركزي","قبو ترفيهي"]},
+{id:2,name:"شقة برج المملكة السكنية",city:"الرياض",district:"حي العليا",type:"شقة",price:1950000,rooms:3,baths:3,area:210,emoji:"🌆",grad:"linear-gradient(135deg,#0f766e,#5eead4)",x:30,y:44,desc:"شقة بإطلالة بانورامية على طريق الملك فهد، تشطيبات فندقية وخدمات كونسيرج على مدار الساعة.",feats:["إطلالة بانورامية","كونسيرج 24 ساعة","نادي رياضي","موقفان","أمن وحراسة"]},
+{id:3,name:"دوبلكس النرجس العائلي",city:"الرياض",district:"حي النرجس",type:"دوبلكس",price:2350000,rooms:5,baths:5,area:380,emoji:"🏘️",grad:"linear-gradient(135deg,#166534,#a3e635)",x:42,y:20,desc:"دوبلكس عائلي قرب جامعة الأميرة نورة، صالة مزدوجة الارتفاع وسطح خاص بجلسة خارجية.",feats:["سطح خاص","صالة مزدوجة","مدخل مستقل","مطبخ مفتوح","غرفة خادمة"]},
+{id:4,name:"فيلا أبحر الشمالية البحرية",city:"جدة",district:"أبحر الشمالية",type:"فيلا",price:6900000,rooms:7,baths:8,area:840,emoji:"🌊",grad:"linear-gradient(135deg,#0369a1,#38bdf8)",x:13,y:74,desc:"فيلا على الواجهة البحرية مباشرة، شاطئ رملي خاص وجلسات خارجية تطل على غروب البحر الأحمر.",feats:["واجهة بحرية","شاطئ خاص","مسبح لا متناهٍ","مرسى قوارب","سينما منزلية"]},
+{id:5,name:"شقة الكورنيش الفاخرة",city:"جدة",district:"حي الشاطئ",type:"شقة",price:1480000,rooms:3,baths:2,area:175,emoji:"🐚",grad:"linear-gradient(135deg,#0e7490,#67e8f9)",x:18,y:86,desc:"شقة مشرقة على بعد خطوات من كورنيش جدة، شرفة واسعة وإطلالة جانبية على البحر.",feats:["قرب الكورنيش","شرفة واسعة","مسبح مشترك","صالة رياضية"]},
+{id:6,name:"دوبلكس الروضة الأنيق",city:"جدة",district:"حي الروضة",type:"دوبلكس",price:1750000,rooms:4,baths:4,area:310,emoji:"🌺",grad:"linear-gradient(135deg,#9d174d,#f9a8d4)",x:22,y:64,desc:"دوبلكس أنيق في قلب جدة، حديقة أمامية ومجلس ضيوف مستقل وتشطيبات رخامية.",feats:["حديقة أمامية","مجلس مستقل","رخام طبيعي","موقف مظلل"]},
+{id:7,name:"فيلا الشاطئ بالدمام",city:"الدمام",district:"حي الشاطئ",type:"فيلا",price:3200000,rooms:6,baths:6,area:540,emoji:"⛱️",grad:"linear-gradient(135deg,#b45309,#fbbf24)",x:84,y:28,desc:"فيلا عصرية قرب كورنيش الدمام، فناء داخلي مضيء ومجلس خارجي بتصميم تراثي.",feats:["قرب الكورنيش","فناء داخلي","مجلس تراثي","مسبح","كراج 3 سيارات"]},
+{id:8,name:"شقة الفيصلية العملية",city:"الدمام",district:"حي الفيصلية",type:"شقة",price:720000,rooms:2,baths:2,area:118,emoji:"🛋️",grad:"linear-gradient(135deg,#6d28d9,#c4b5fd)",x:78,y:42,desc:"شقة عملية مثالية للعائلات الصغيرة والمستثمرين، قرب المدارس والخدمات وعائد إيجاري جيد.",feats:["عائد إيجاري","قرب المدارس","مصعدان","موقف خاص"]},
+{id:9,name:"دوبلكس العزيزية بالخبر",city:"الخبر",district:"حي العزيزية",type:"دوبلكس",price:1980000,rooms:5,baths:4,area:355,emoji:"🌴",grad:"linear-gradient(135deg,#047857,#6ee7b7)",x:86,y:54,desc:"دوبلكس هادئ في العزيزية، تراس علوي واسع وقرب من الواجهة البحرية للخبر.",feats:["تراس واسع","حي هادئ","قرب الواجهة البحرية","غرفة غسيل"]},
+{id:10,name:"أرض الرمال الاستثمارية",city:"الرياض",district:"حي الرمال",type:"أرض",price:2600000,rooms:0,baths:0,area:750,emoji:"📐",grad:"linear-gradient(135deg,#92400e,#f59e0b)",x:52,y:36,desc:"أرض سكنية على شارعين في مخطط واعد شرق الرياض، صك إلكتروني جاهز للإفراغ الفوري.",feats:["على شارعين","صك إلكتروني","مخطط واعد","قرب الطريق الدائري"]}
+];
+var state={q:"",city:"",type:"",maxPrice:9000000,minRooms:0,favOnly:false,favs:{},highlight:null};
+function fmt(n){return n.toLocaleString("ar-SA-u-nu-latn");}
+function shortPrice(n){return n>=1000000?(n/1000000).toFixed(n%1000000?2:0).replace(/\.?0+$/,"")+" مليون":Math.round(n/1000)+" ألف";}
+function toast(html){var t=document.createElement("div");t.className="toast";t.innerHTML=html;document.getElementById("toasts").appendChild(t);setTimeout(function(){t.style.opacity="0";t.style.transition=".4s";setTimeout(function(){t.remove();},420);},3800);}
+function filtered(){return LISTINGS.filter(function(l){
+  if(state.city&&l.city!==state.city)return false;
+  if(state.type&&l.type!==state.type)return false;
+  if(l.price>state.maxPrice)return false;
+  if(l.rooms<state.minRooms)return false;
+  if(state.favOnly&&!state.favs[l.id])return false;
+  if(state.q){var s=(l.name+" "+l.city+" "+l.district+" "+l.type);if(s.indexOf(state.q)===-1)return false;}
+  return true;});}
+function favCount(){return Object.keys(state.favs).length;}
+function render(){
+  var list=filtered();
+  document.getElementById("count").textContent=list.length+" عقار";
+  document.getElementById("favChip").textContent=(favCount()?"❤️":"🤍")+" المفضلة ("+favCount()+")";
+  document.getElementById("priceVal").textContent="حتى "+fmt(state.maxPrice)+" ر.س";
+  /* pins */
+  var wrap=document.getElementById("mapWrap");
+  wrap.querySelectorAll(".pin").forEach(function(p){p.remove();});
+  list.forEach(function(l){
+    var b=document.createElement("button");b.className="pin"+(state.highlight===l.id?" hl":"");
+    b.style.left=l.x+"%";b.style.top=l.y+"%";b.textContent=shortPrice(l.price)+" ر.س";
+    b.title=l.name;b.onclick=function(){openDetail(l.id);};
+    wrap.appendChild(b);});
+  /* cards */
+  var box=document.getElementById("cards");box.innerHTML="";
+  document.getElementById("empty").hidden=list.length>0;
+  list.forEach(function(l){
+    var c=document.createElement("article");c.className="card"+(state.highlight===l.id?" hl":"");c.id="card-"+l.id;
+    c.innerHTML='<div class="thumb" style="background:'+l.grad+'"><span class="badge">'+l.type+" · "+l.city+'</span>'+
+      '<button class="heart" data-fav="'+l.id+'" title="المفضلة">'+(state.favs[l.id]?"❤️":"🤍")+'</button>'+l.emoji+'</div>'+
+      '<div class="cbody"><h4>'+l.name+'</h4><div class="loc">📍 '+l.district+"، "+l.city+'</div>'+
+      '<div class="price">'+fmt(l.price)+' <small>ر.س</small></div>'+
+      '<div class="specs">'+(l.rooms?"<span>🛏️ "+l.rooms+" غرف</span><span>🛁 "+l.baths+" حمّام</span>":"<span>🏗️ جاهزة للبناء</span>")+
+      "<span>📏 "+fmt(l.area)+" م²</span></div></div>";
+    c.onclick=function(e){if(e.target.closest("[data-fav]"))return;openDetail(l.id);};
+    box.appendChild(c);});
+  box.querySelectorAll("[data-fav]").forEach(function(h){h.onclick=function(){toggleFav(+h.getAttribute("data-fav"));};});
+}
+function toggleFav(id){
+  var l=LISTINGS.filter(function(x){return x.id===id;})[0];
+  if(state.favs[id]){delete state.favs[id];toast("💔 أُزيل <b>"+l.name+"</b> من المفضلة");}
+  else{state.favs[id]=true;toast("❤️ أُضيف <b>"+l.name+"</b> إلى المفضلة");}
+  render();
+}
+function openDetail(id){
+  var l=LISTINGS.filter(function(x){return x.id===id;})[0];if(!l)return;
+  state.highlight=id;render();
+  var card=document.getElementById("card-"+id);
+  var m=document.getElementById("modal");
+  m.innerHTML='<div class="mthumb" style="background:'+l.grad+'"><button class="x" id="mClose">✕</button>'+l.emoji+'</div>'+
+  '<div class="mbody"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">'+
+  '<div><h2>'+l.name+'</h2><div class="loc">📍 '+l.district+"، "+l.city+" · "+l.type+'</div></div>'+
+  '<div class="price" style="font-size:28px">'+fmt(l.price)+' <small>ر.س</small></div></div>'+
+  "<p style='margin-top:10px;color:#40534a'>"+l.desc+"</p>"+
+  '<div class="specgrid">'+
+  '<div class="spec"><b>'+(l.rooms||"—")+'</b><span>غرف نوم 🛏️</span></div>'+
+  '<div class="spec"><b>'+(l.baths||"—")+'</b><span>حمّامات 🛁</span></div>'+
+  '<div class="spec"><b>'+fmt(l.area)+' م²</b><span>المساحة 📏</span></div>'+
+  '<div class="spec"><b>'+fmt(Math.round(l.price/l.area))+' ر.س</b><span>سعر المتر</span></div></div>'+
+  '<b>المزايا والمرافق:</b><div class="feats">'+l.feats.map(function(f){return '<span class="feat">✓ '+f+"</span>";}).join("")+"</div>"+
+  '<div class="two"><div class="subbox"><h3>📅 احجز معاينة</h3>'+
+  '<div class="field"><label>الاسم الكامل *</label><input id="bName" placeholder="مثال: محمد العتيبي"></div>'+
+  '<div class="field"><label>رقم الجوال *</label><input id="bPhone" placeholder="05xxxxxxxx" inputmode="tel"></div>'+
+  '<div class="field"><label>تاريخ المعاينة *</label><input id="bDate" type="date"></div>'+
+  '<div class="field"><label>الوقت المفضل *</label><select id="bTime"><option value="">اختر الوقت</option><option>10:00 صباحًا</option><option>12:00 ظهرًا</option><option>4:00 عصرًا</option><option>6:00 مساءً</option></select></div>'+
+  '<div class="err" id="bErr"></div><button class="btn gold" id="bSubmit" style="width:100%">تأكيد حجز المعاينة</button></div>'+
+  '<div class="subbox"><h3>🧮 تمويل هذا العقار</h3>'+
+  '<div class="field"><label>الدفعة الأولى (%)</label><input type="number" id="dDown" value="20" min="0" max="90"></div>'+
+  '<div class="field"><label>المدة (سنوات)</label><input type="number" id="dYears" value="25" min="1" max="30"></div>'+
+  '<div class="field"><label>هامش الربح السنوي (%)</label><input type="number" id="dRate" value="4.5" min="0" step="0.1"></div>'+
+  '<div style="background:#e6f4ec;border-radius:13px;padding:14px;text-align:center"><span style="font-size:13px;font-weight:800;color:var(--mut)">القسط الشهري التقريبي</span>'+
+  '<b id="dMonthly" style="display:block;font-size:28px;color:var(--em)">—</b><span id="dDetail" style="font-size:13px;color:var(--mut)"></span></div>'+
+  '<button class="btn" id="mFav" style="width:100%;margin-top:14px">'+(state.favs[l.id]?"❤️ في المفضلة — إزالة":"🤍 أضف إلى المفضلة")+"</button></div></div></div>";
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("mClose").onclick=closeDetail;
+  document.getElementById("mFav").onclick=function(){toggleFav(l.id);openDetail(l.id);};
+  function calc(){
+    var r=monthly(l.price,+document.getElementById("dDown").value,+document.getElementById("dYears").value,+document.getElementById("dRate").value);
+    document.getElementById("dMonthly").textContent=fmt(Math.round(r.m))+" ر.س";
+    document.getElementById("dDetail").textContent="دفعة أولى "+fmt(Math.round(r.down))+" ر.س · مبلغ التمويل "+fmt(Math.round(r.loan))+" ر.س";
+  }
+  ["dDown","dYears","dRate"].forEach(function(i){document.getElementById(i).addEventListener("input",calc);});calc();
+  document.getElementById("bSubmit").onclick=function(){
+    var name=document.getElementById("bName").value.trim(),
+        phone=document.getElementById("bPhone").value.trim(),
+        date=document.getElementById("bDate").value,
+        time=document.getElementById("bTime").value,
+        err=document.getElementById("bErr");
+    if(name.length<3){err.textContent="⚠️ فضلًا أدخل الاسم الكامل.";return;}
+    if(!/^05\d{8}$/.test(phone.replace(/\s/g,""))){err.textContent="⚠️ أدخل رقم جوال سعودي صحيح يبدأ بـ 05 ويتكوّن من 10 أرقام.";return;}
+    if(!date){err.textContent="⚠️ اختر تاريخ المعاينة.";return;}
+    if(new Date(date)<new Date(new Date().toDateString())){err.textContent="⚠️ تاريخ المعاينة لا يمكن أن يكون في الماضي.";return;}
+    if(!time){err.textContent="⚠️ اختر الوقت المفضل.";return;}
+    err.textContent="";
+    var ref="EP-"+l.id+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    closeDetail();
+    toast("✅ تم حجز معاينة <b>"+l.name+"</b> بنجاح!<br>المرجع: <b>"+ref+"</b> · "+date+" · "+time+"<br>سنتصل بك على "+phone+" للتأكيد.");
+  };
+  if(card)card.scrollIntoView({block:"nearest"});
+}
+function closeDetail(){document.getElementById("overlay").classList.remove("open");}
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeDetail();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail();});
+function monthly(price,downPct,years,ratePct){
+  var down=price*(downPct||0)/100,loan=Math.max(price-down,0),n=Math.max((years||1)*12,1),r=(ratePct||0)/100/12;
+  var m=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
+  return{m:m,down:down,loan:loan};
+}
+function calcMain(){
+  var r=monthly(+document.getElementById("mPrice").value||0,+document.getElementById("mDown").value,+document.getElementById("mYears").value,+document.getElementById("mRate").value);
+  document.getElementById("mMonthly").textContent=fmt(Math.round(r.m))+" ر.س / شهر";
+  document.getElementById("mDetail").textContent="دفعة أولى "+fmt(Math.round(r.down))+" ر.س · تمويل "+fmt(Math.round(r.loan))+" ر.س";
+}
+["mPrice","mDown","mYears","mRate"].forEach(function(i){document.getElementById(i).addEventListener("input",calcMain);});
+/* filters wiring */
+function syncFromFilters(){
+  state.city=document.getElementById("fCity").value;
+  state.type=document.getElementById("fType").value;
+  state.maxPrice=+document.getElementById("fPrice").value;
+  document.getElementById("qCity").value=state.city;
+  document.getElementById("qType").value=state.type;
+  render();
+}
+["fCity","fType","fPrice"].forEach(function(i){document.getElementById(i).addEventListener("input",syncFromFilters);});
+document.getElementById("roomPills").addEventListener("click",function(e){
+  var b=e.target.closest(".pill");if(!b)return;
+  this.querySelectorAll(".pill").forEach(function(p){p.classList.remove("on");});b.classList.add("on");
+  state.minRooms=+b.getAttribute("data-rooms");render();
+});
+document.getElementById("favOnly").onclick=function(){
+  state.favOnly=!state.favOnly;this.classList.toggle("on",state.favOnly);
+  toast(state.favOnly?"❤️ عرض المفضلة فقط ("+favCount()+" عقار)":"🏡 عرض كل العقارات");
+  render();
+};
+document.getElementById("favChip").onclick=function(){
+  if(!state.favOnly)document.getElementById("favOnly").click();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+};
+function resetAll(){
+  state.q="";state.city="";state.type="";state.maxPrice=9000000;state.minRooms=0;state.favOnly=false;state.highlight=null;
+  document.getElementById("q").value="";document.getElementById("fCity").value="";document.getElementById("fType").value="";
+  document.getElementById("qCity").value="";document.getElementById("qType").value="";
+  document.getElementById("fPrice").value=9000000;
+  document.getElementById("favOnly").classList.remove("on");
+  document.querySelectorAll("#roomPills .pill").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-rooms")==="0");});
+  render();toast("↺ تمت إعادة تعيين الفلاتر — عرض كل العقارات");
+}
+document.getElementById("resetBtn").onclick=resetAll;
+document.getElementById("emptyReset").onclick=resetAll;
+document.getElementById("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  state.q=document.getElementById("q").value.trim();
+  document.getElementById("fCity").value=document.getElementById("qCity").value;
+  document.getElementById("fType").value=document.getElementById("qType").value;
+  syncFromFilters();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+  toast("🔍 وجدنا <b>"+filtered().length+" عقار</b> مطابق لبحثك");
+});
+document.getElementById("q").addEventListener("input",function(){state.q=this.value.trim();render();});
+document.getElementById("stCount").textContent=LISTINGS.length;
+render();calcMain();
+</script>
+</body>
+</html>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فيت كلاود FitCloud — ناديك الرياضي في جيبك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06120d; --bg2:#0a1f16; --card:#0e2a1d; --card2:#123524;
+    --line:rgba(52,211,153,.18); --text:#ecfdf5; --muted:#9fd8bd;
+    --green:#22c55e; --emerald:#10b981; --lime:#a3e635; --teal:#2dd4bf;
+    --amber:#fbbf24; --rose:#fb7185; --radius:22px;
+    --shadow:0 18px 45px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',system-ui,sans-serif;background:
+      radial-gradient(900px 500px at 85% -10%,rgba(34,197,94,.28),transparent 60%),
+      radial-gradient(700px 420px at 0% 30%,rgba(45,212,191,.14),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+    color:var(--text);min-height:100vh;line-height:1.65;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+  .num{font-family:'Rubik','Cairo',sans-serif;direction:ltr;unicode-bidi:embed}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(6,18,13,.82);border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.35rem;letter-spacing:-.5px}
+  .logo .mark{
+    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.45rem;
+    background:linear-gradient(135deg,var(--lime),var(--emerald) 60%,var(--teal));
+    box-shadow:0 8px 22px rgba(34,197,94,.45);transform:rotate(-6deg);
+  }
+  .logo small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:2.5px}
+  .logo .en{font-family:'Rubik',sans-serif;background:linear-gradient(90deg,var(--lime),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav.links{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
+  nav.links a{padding:8px 14px;border-radius:999px;font-weight:800;font-size:.92rem;color:var(--muted);transition:.2s}
+  nav.links a:hover{color:var(--text);background:rgba(52,211,153,.14)}
+  .back-link{font-size:.82rem!important;border:1px solid var(--line)}
+  .plan-chip{
+    display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-weight:900;font-size:.82rem;
+    background:linear-gradient(90deg,rgba(163,230,53,.2),rgba(45,212,191,.2));border:1px solid rgba(163,230,53,.45);color:var(--lime);
+  }
+  .plan-chip.show{display:inline-flex}
+
+  /* ===== Hero ===== */
+  .hero{padding:52px 0 10px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+  .hero .kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(34,197,94,.14);border:1px solid var(--line);color:var(--lime);font-weight:900;font-size:.85rem;padding:6px 14px;border-radius:999px}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:900;line-height:1.18;margin:16px 0 10px;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--lime),var(--emerald),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.06rem;max-width:560px;font-weight:600}
+  .hero-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  .btn{
+    border:none;border-radius:16px;padding:13px 24px;font-weight:900;font-size:1rem;transition:.2s;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#052e16;box-shadow:0 12px 28px rgba(34,197,94,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(34,197,94,.5)}
+  .btn-ghost{background:rgba(52,211,153,.1);color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(52,211,153,.2)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:560px}
+  .hstat{background:rgba(14,42,29,.75);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+  .hstat b{font-size:1.5rem;font-weight:900;color:var(--lime);display:block;line-height:1.2}
+  .hstat span{font-size:.8rem;color:var(--muted);font-weight:700}
+  .hero-card{
+    background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:28px;
+    padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero-card::after{content:"💪";position:absolute;inset-inline-end:-14px;bottom:-26px;font-size:8.5rem;opacity:.13;transform:rotate(-12deg)}
+  .hero-card h3{font-weight:900;font-size:1.15rem;margin-bottom:4px}
+  .hero-card .sub{color:var(--muted);font-size:.9rem;font-weight:700;margin-bottom:18px}
+  .streak-row{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+  .flame{font-size:3rem;filter:drop-shadow(0 6px 14px rgba(251,191,36,.45));animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .streak-num{font-size:2.6rem;font-weight:900;line-height:1;color:var(--amber)}
+  .streak-lbl{color:var(--muted);font-weight:800;font-size:.9rem}
+  .week-dots{display:flex;gap:7px;margin:18px 0;position:relative;z-index:1}
+  .wdot{flex:1;text-align:center}
+  .wdot i{display:grid;place-items:center;width:100%;aspect-ratio:1;max-height:42px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-style:normal;font-size:.95rem;color:var(--muted)}
+  .wdot.done i{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#052e16;font-weight:900;border:none}
+  .wdot span{font-size:.68rem;color:var(--muted);font-weight:800}
+  .ring-row{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+  .ring-wrap{position:relative;width:104px;height:104px;flex:none}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .ring-center b{font-size:1.35rem;font-weight:900;line-height:1}
+  .ring-center span{font-size:.66rem;color:var(--muted);font-weight:800}
+  .ring-info b{font-size:1.02rem;font-weight:900;display:block}
+  .ring-info p{color:var(--muted);font-size:.88rem;font-weight:700}
+  .checkin-btn{margin-top:18px;width:100%;position:relative;z-index:1}
+  .checkin-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+  /* ===== Sections ===== */
+  section{margin-top:58px;scroll-margin-top:92px}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);font-weight:900;letter-spacing:-.4px}
+  .sec-head p{color:var(--muted);font-weight:700}
+  .sec-head .spacer{margin-inline-start:auto}
+
+  /* Day tabs + filters */
+  .day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .day-tab{
+    border:1px solid var(--line);background:rgba(14,42,29,.7);color:var(--muted);border-radius:16px;
+    padding:10px 16px;font-weight:900;font-size:.95rem;transition:.2s;display:flex;flex-direction:column;align-items:center;min-width:82px;
+  }
+  .day-tab small{font-size:.7rem;font-weight:800;opacity:.85}
+  .day-tab:hover{color:var(--text);border-color:rgba(163,230,53,.5)}
+  .day-tab.active{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#052e16;border-color:transparent;box-shadow:0 10px 24px rgba(34,197,94,.38)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+  .filters .flabel{font-weight:900;color:var(--muted);font-size:.9rem}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 15px;font-weight:900;font-size:.86rem;transition:.2s}
+  .chip:hover{color:var(--text)}
+  .chip.active{background:rgba(163,230,53,.18);color:var(--lime);border-color:rgba(163,230,53,.55)}
+
+  /* Class cards */
+  .classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:16px}
+  .class-card{
+    background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.32);transition:.22s;position:relative;overflow:hidden;
+  }
+  .class-card:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.45)}
+  .class-card.booked-mine{border-color:rgba(163,230,53,.65);background:linear-gradient(165deg,#17452c,#0e2a1d)}
+  .class-card.is-full{opacity:.82}
+  .cc-top{display:flex;align-items:flex-start;gap:13px}
+  .cc-icon{width:56px;height:56px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(140deg,rgba(163,230,53,.25),rgba(45,212,191,.18));border:1px solid var(--line)}
+  .cc-top h3{font-weight:900;font-size:1.18rem;line-height:1.35}
+  .cc-coach{color:var(--muted);font-weight:700;font-size:.9rem}
+  .intensity{margin-inline-start:auto;flex:none;font-size:.74rem;font-weight:900;padding:4px 11px;border-radius:999px}
+  .int-low{background:rgba(45,212,191,.16);color:var(--teal)}
+  .int-mid{background:rgba(251,191,36,.16);color:var(--amber)}
+  .int-high{background:rgba(251,113,133,.16);color:var(--rose)}
+  .cc-meta{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0 12px;color:var(--muted);font-weight:800;font-size:.9rem}
+  .cc-meta b{color:var(--text)}
+  .spots-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px}
+  .spots-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--lime));transition:width .45s ease}
+  .spots-fill.near{background:linear-gradient(90deg,var(--amber),#f97316)}
+  .spots-fill.full{background:linear-gradient(90deg,#f43f5e,var(--rose))}
+  .spots-txt{display:flex;justify-content:space-between;font-size:.85rem;font-weight:800;color:var(--muted);margin-bottom:15px}
+  .spots-txt .left{color:var(--lime)}
+  .spots-txt .left.none{color:var(--rose)}
+  .cc-actions{display:flex;gap:10px}
+  .book-btn{flex:1;border:none;border-radius:14px;padding:12px;font-weight:900;font-size:.98rem;background:linear-gradient(135deg,var(--lime),var(--emerald));color:#052e16;transition:.2s}
+  .book-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 22px rgba(34,197,94,.4)}
+  .book-btn:disabled{background:rgba(255,255,255,.1);color:var(--muted);cursor:not-allowed}
+  .cancel-btn{flex:1;border:1px solid rgba(251,113,133,.55);border-radius:14px;padding:12px;font-weight:900;font-size:.98rem;background:rgba(251,113,133,.12);color:var(--rose);transition:.2s}
+  .cancel-btn:hover{background:rgba(251,113,133,.22)}
+  .mine-badge{position:absolute;top:0;inset-inline-start:0;background:linear-gradient(90deg,var(--lime),var(--emerald));color:#052e16;font-weight:900;font-size:.72rem;padding:4px 13px;border-end-end-radius:14px}
+  .empty{grid-column:1/-1;text-align:center;padding:44px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-weight:800}
+  .empty .big{font-size:2.6rem;display:block;margin-bottom:8px}
+
+  /* My bookings */
+  .my-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:14px}
+  .my-card{display:flex;gap:13px;align-items:center;background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid rgba(163,230,53,.4);border-radius:20px;padding:16px 18px}
+  .my-card .cc-icon{width:50px;height:50px;font-size:1.45rem;border-radius:15px}
+  .my-card h4{font-weight:900;line-height:1.35}
+  .my-card p{color:var(--muted);font-size:.87rem;font-weight:700}
+  .my-card .cancel-btn{flex:none;padding:9px 16px;font-size:.88rem;margin-inline-start:auto}
+
+  /* Plans */
+  .toggle{display:inline-flex;background:rgba(14,42,29,.85);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px}
+  .toggle button{border:none;background:transparent;color:var(--muted);font-weight:900;padding:9px 22px;border-radius:999px;font-size:.95rem;transition:.2s}
+  .toggle button.active{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#052e16}
+  .toggle .save{font-size:.72rem;background:rgba(251,191,36,.22);color:var(--amber);padding:2px 8px;border-radius:99px;margin-inline-start:5px}
+  .toggle button.active .save{background:rgba(5,46,22,.18);color:#052e16}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:18px;align-items:stretch}
+  .plan{
+    background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;
+    padding:28px 24px;display:flex;flex-direction:column;position:relative;transition:.22s;
+  }
+  .plan:hover{transform:translateY(-5px)}
+  .plan.popular{border-color:rgba(163,230,53,.65);box-shadow:0 20px 44px rgba(34,197,94,.28);background:linear-gradient(170deg,#175433,#0d2c1e)}
+  .plan.current{outline:2px solid var(--lime);outline-offset:3px}
+  .pop-badge{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(90deg,var(--amber),#f97316);color:#431407;font-weight:900;font-size:.8rem;padding:5px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px rgba(249,115,22,.4)}
+  .plan .p-icon{font-size:2.2rem}
+  .plan h3{font-weight:900;font-size:1.35rem;margin:6px 0 2px}
+  .plan .p-desc{color:var(--muted);font-weight:700;font-size:.92rem;min-height:3em}
+  .price-row{display:flex;align-items:baseline;gap:7px;margin:16px 0 2px}
+  .price{font-size:2.7rem;font-weight:900;line-height:1;color:var(--lime)}
+  .currency{font-weight:900;color:var(--muted)}
+  .per{color:var(--muted);font-weight:800;font-size:.9rem}
+  .price-note{color:var(--teal);font-weight:800;font-size:.84rem;min-height:1.5em}
+  .plan ul{list-style:none;margin:16px 0 24px;display:grid;gap:10px;flex:1}
+  .plan li{display:flex;gap:9px;font-weight:700;color:#d1fae5;font-size:.95rem}
+  .plan li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(163,230,53,.18);color:var(--lime);font-weight:900;font-size:.8rem}
+  .plan li.off{color:var(--muted);opacity:.55}
+  .plan li.off::before{content:"✕";background:rgba(255,255,255,.07);color:var(--muted)}
+  .sub-btn{width:100%}
+  .sub-btn:disabled{background:rgba(163,230,53,.16);color:var(--lime);border:1px solid rgba(163,230,53,.5);cursor:default;box-shadow:none;transform:none}
+  .current-badge{display:none;align-items:center;gap:6px;justify-content:center;margin-bottom:12px;font-weight:900;color:var(--lime);font-size:.9rem}
+  .plan.current .current-badge{display:flex}
+
+  /* Progress */
+  .progress-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:18px}
+  .panel{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .panel h3{font-weight:900;font-size:1.2rem}
+  .panel .sub{color:var(--muted);font-weight:700;font-size:.9rem;margin-bottom:14px}
+  .chart-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .cstat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 16px;flex:1;min-width:118px;text-align:center}
+  .cstat b{font-size:1.35rem;font-weight:900;display:block;line-height:1.25;color:var(--lime)}
+  .cstat b.down{color:var(--teal)}
+  .cstat span{font-size:.78rem;color:var(--muted);font-weight:800}
+  .chart-box{direction:ltr}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .add-weight{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .field{flex:1;min-width:140px}
+  .field label{display:block;font-weight:900;font-size:.86rem;margin-bottom:6px;color:var(--muted)}
+  .field input,.field select{
+    width:100%;background:rgba(6,18,13,.65);border:1px solid var(--line);border-radius:14px;color:var(--text);
+    padding:12px 14px;font-size:1rem;font-weight:700;outline:none;transition:.2s;color-scheme:dark;
+  }
+  .field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.18)}
+  .add-weight .btn{align-self:flex-end}
+  .entries{margin-top:18px;display:grid;gap:8px;max-height:212px;overflow:auto;padding-inline-end:2px}
+  .entry{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-weight:800;font-size:.92rem}
+  .entry .w{color:var(--lime);font-weight:900}
+  .entry .d{color:var(--muted);font-size:.85rem}
+  .entry .delta{margin-inline-start:auto;font-size:.82rem;font-weight:900}
+  .delta.down{color:var(--teal)} .delta.up{color:var(--rose)} .delta.flat{color:var(--muted)}
+  .entry .del{border:none;background:rgba(251,113,133,.13);color:var(--rose);width:30px;height:30px;border-radius:10px;font-weight:900;flex:none}
+  .goal-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
+  .goal-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .5s ease}
+  .side-stack{display:grid;gap:18px;align-content:start}
+  .mini-row{display:flex;align-items:center;gap:14px}
+  .mini-row .big-ico{font-size:2.4rem}
+  .mini-row b{font-size:1.7rem;font-weight:900;line-height:1.15;display:block}
+  .mini-row span{color:var(--muted);font-weight:800;font-size:.88rem}
+
+  footer{margin-top:64px;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;border-top:1px solid var(--line);padding-top:26px}
+  footer a{color:var(--lime);font-weight:900}
+
+  /* Modal */
+  .overlay{
+    position:fixed;inset:0;background:rgba(2,10,6,.78);backdrop-filter:blur(6px);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:18px;
+  }
+  .overlay.open{display:flex}
+  .modal{
+    background:linear-gradient(170deg,#14402a,#0b2418);border:1px solid rgba(163,230,53,.4);border-radius:28px;
+    width:100%;max-width:480px;padding:30px 28px;box-shadow:var(--shadow);max-height:92vh;overflow:auto;
+    animation:pop .28s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-weight:900;font-size:1.45rem}
+  .modal .sub{color:var(--muted);font-weight:700;margin-bottom:18px}
+  .modal .field{margin-bottom:14px}
+  .modal-summary{background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.35);border-radius:16px;padding:14px 16px;margin-bottom:18px;font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .modal-summary .total{color:var(--lime);font-weight:900;font-size:1.15rem}
+  .modal-actions{display:flex;gap:10px;margin-top:6px}
+  .modal-actions .btn{flex:1}
+  .err{color:var(--rose);font-weight:800;font-size:.86rem;min-height:1.4em;margin-bottom:8px}
+  .confirm-view{text-align:center;padding:8px 0}
+  .confirm-view .ok{font-size:4.2rem;display:block;animation:pulse 1.6s ease-in-out infinite}
+  .confirm-view h3{margin:8px 0 6px}
+  .confirm-view p{color:var(--muted);font-weight:700}
+  .ref-code{display:inline-block;margin:16px 0;background:rgba(255,255,255,.06);border:1.5px dashed rgba(163,230,53,.55);border-radius:14px;padding:10px 22px;font-weight:900;color:var(--lime);font-size:1.1rem;letter-spacing:1px}
+
+  /* Toasts */
+  #toasts{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);z-index:200;display:grid;gap:10px;width:min(430px,calc(100vw - 32px))}
+  .toast{
+    background:linear-gradient(135deg,#14532d,#0b3d24);border:1px solid rgba(163,230,53,.55);color:var(--text);
+    border-radius:16px;padding:14px 18px;font-weight:900;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;
+    animation:toastIn .32s cubic-bezier(.2,1.3,.4,1);
+  }
+  .toast.warn{background:linear-gradient(135deg,#4a2c07,#3a2105);border-color:rgba(251,191,36,.6)}
+  .toast.err-t{background:linear-gradient(135deg,#4c0519,#3b0a1a);border-color:rgba(251,113,133,.6)}
+  .toast.leaving{opacity:0;transform:translateY(10px);transition:.3s}
+  @keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:34px}
+    .progress-grid{grid-template-columns:1fr}
+    nav.links{margin-inline-start:0}
+  }
+  @media (max-width:560px){
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}
+    .hstat b{font-size:1.15rem}
+    .day-tab{min-width:calc(25% - 6px);flex:1;padding:9px 6px;font-size:.88rem}
+    .classes,.my-list{grid-template-columns:1fr}
+    .add-weight .btn{width:100%}
+    .modal-actions{flex-direction:column-reverse}
+    .logo{font-size:1.15rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">
+      <span class="mark">🏋️</span>
+      <span>فيت كلاود <span class="en">FitCloud</span><small>GYM &amp; FITNESS CLUB</small></span>
+    </a>
+    <nav class="links">
+      <a href="#schedule">📅 جدول الحصص</a>
+      <a href="#my-bookings">🎟️ حجوزاتي <span class="num" id="navBookingCount"></span></a>
+      <a href="#plans">💎 خطط العضوية</a>
+      <a href="#progress">📈 تقدمي</a>
+      <span class="plan-chip" id="planChip">👑 <span id="planChipText"></span></span>
+      <a class="back-link" href="../index.html">↩ عودة لصفحة العمل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="kicker">⚡ طاقتك تبدأ من هنا</span>
+      <h1>احجز حصتك، تابع تقدمك،<br>وخلّي <span class="grad">اللياقة عادة يومية</span></h1>
+      <p>فيت كلاود يجمع لك جدول الحصص والحجوزات وخطط العضوية وتتبع الوزن وسلسلة الالتزام في مكان واحد — اختر حصتك اليوم وابدأ.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#schedule">📅 احجز حصة الآن</a>
+        <a class="btn btn-ghost" href="#plans">💎 شوف خطط العضوية</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b class="num" id="statClasses">21</b><span>حصة أسبوعيًا</span></div>
+        <div class="hstat"><b class="num">14</b><span>مدربًا متخصصًا</span></div>
+        <div class="hstat"><b class="num" id="statSpots">—</b><span>مكانًا متاحًا هذا الأسبوع</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>أهلًا بعودتك، بطل 👋</h3>
+      <p class="sub">ملخص التزامك هذا الأسبوع</p>
+      <div class="streak-row">
+        <span class="flame">🔥</span>
+        <div>
+          <div class="streak-num"><span class="num" id="streakNum">12</span> يوم</div>
+          <div class="streak-lbl">سلسلة الالتزام المتواصلة — لا تكسرها!</div>
+        </div>
+      </div>
+      <div class="week-dots" id="weekDots"></div>
+      <div class="ring-row">
+        <div class="ring-wrap">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="11"/>
+            <circle id="ringFg" cx="52" cy="52" r="44" fill="none" stroke="url(#ringGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .6s ease"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a3e635"/><stop offset="100%" stop-color="#2dd4bf"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center"><div><b class="num" id="ringText">3/5</b><br><span>تمرينات الأسبوع</span></div></div>
+        </div>
+        <div class="ring-info">
+          <b id="ringTitle">أنجزت 3 من 5 تمرينات</b>
+          <p id="ringHint">باقي تمرينان وتكمل هدف الأسبوع 💪</p>
+        </div>
+      </div>
+      <button class="btn btn-primary checkin-btn" id="checkinBtn" onclick="checkIn()">✅ سجّلت تمرين اليوم</button>
+    </div>
+  </div>
+
+  <!-- Schedule -->
+  <section id="schedule">
+    <div class="sec-head">
+      <div>
+        <h2>📅 جدول الحصص الأسبوعي</h2>
+        <p>اختر اليوم واحجز مكانك — الأماكن تتحدث لحظيًا مع كل حجز.</p>
+      </div>
+    </div>
+    <div class="day-tabs" id="dayTabs"></div>
+    <div class="filters" id="intensityFilters">
+      <span class="flabel">الشدة:</span>
+      <button class="chip active" data-int="all" onclick="setIntensity('all',this)">الكل</button>
+      <button class="chip" data-int="عالية" onclick="setIntensity('عالية',this)">🔥 عالية</button>
+      <button class="chip" data-int="متوسطة" onclick="setIntensity('متوسطة',this)">⚡ متوسطة</button>
+      <button class="chip" data-int="منخفضة" onclick="setIntensity('منخفضة',this)">🌿 منخفضة</button>
+    </div>
+    <div class="classes" id="classGrid"></div>
+  </section>
+
+  <!-- My bookings -->
+  <section id="my-bookings">
+    <div class="sec-head">
+      <div>
+        <h2>🎟️ حجوزاتي</h2>
+        <p id="myBookingsSub">الحصص التي حجزت مكانك فيها.</p>
+      </div>
+    </div>
+    <div class="my-list" id="myList"></div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans">
+    <div class="sec-head">
+      <div>
+        <h2>💎 خطط العضوية</h2>
+        <p>اختر الخطة المناسبة لهدفك — وبدّل بين الشهري والسنوي لترى التوفير.</p>
+      </div>
+      <div class="spacer">
+        <div class="toggle" role="tablist" aria-label="دورة الدفع">
+          <button id="toggleMonthly" class="active" onclick="setBilling('monthly')">شهري</button>
+          <button id="toggleYearly" onclick="setBilling('yearly')">سنوي<span class="save">وفّر 20%</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+  </section>
+
+  <!-- Progress -->
+  <section id="progress">
+    <div class="sec-head">
+      <div>
+        <h2>📈 تقدمي</h2>
+        <p>تابع وزنك أسبوعًا بعد أسبوع، وأضف قياسك الجديد ليُحدَّث الرسم فورًا.</p>
+      </div>
+    </div>
+    <div class="progress-grid">
+      <div class="panel">
+        <h3>⚖️ منحنى الوزن</h3>
+        <p class="sub">آخر القياسات المسجلة بالكيلوجرام</p>
+        <div class="chart-stats">
+          <div class="cstat"><b class="num" id="statCurrent">—</b><span>الوزن الحالي (كجم)</span></div>
+          <div class="cstat"><b class="num down" id="statChange">—</b><span>التغير الكلي (كجم)</span></div>
+          <div class="cstat"><b class="num" id="statGoalLeft">—</b><span>المتبقي لهدفك (كجم)</span></div>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <form class="add-weight" id="weightForm">
+          <div class="field">
+            <label for="weightInput">الوزن الجديد (كجم)</label>
+            <input type="number" id="weightInput" step="0.1" min="30" max="300" placeholder="مثال: 78.4" required>
+          </div>
+          <div class="field">
+            <label for="weightDate">تاريخ القياس</label>
+            <input type="date" id="weightDate" required>
+          </div>
+          <button type="submit" class="btn btn-primary">➕ أضف القياس</button>
+        </form>
+        <div class="entries" id="entriesList"></div>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel">
+          <h3>🎯 هدف الوزن</h3>
+          <p class="sub">هدفك: <b class="num">75</b> كجم — بدأت من <b class="num" id="goalStart">84.2</b> كجم</p>
+          <div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+          <p style="font-weight:900;color:var(--lime)" id="goalText">—</p>
+        </div>
+        <div class="panel">
+          <div class="mini-row">
+            <span class="big-ico">🔥</span>
+            <div><b><span class="num" id="streakNum2">12</span> يوم متواصل</b><span>سلسلة الالتزام — أفضل سلسلة لك: <span class="num">21</span> يومًا</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="mini-row">
+            <span class="big-ico">🏋️</span>
+            <div><b><span class="num" id="workoutsNum">3</span> من <span class="num">5</span> تمرينات</b><span>هدف تمرينات هذا الأسبوع</span></div>
+          </div>
+          <div class="goal-bar"><div class="goal-fill" id="workoutsFill" style="width:60%"></div></div>
+          <p style="font-weight:800;color:var(--muted);font-size:.9rem" id="workoutsHint">باقي تمرينان على إكمال الهدف.</p>
+        </div>
+        <div class="panel">
+          <div class="mini-row">
+            <span class="big-ico">🏆</span>
+            <div><b><span class="num">46</span> حصة منجزة</b><span>منذ انضمامك إلى فيت كلاود</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>🏋️ فيت كلاود FitCloud — ناديك الرياضي في جيبك، احجز وتدرّب وتابع تقدمك من أي مكان.</p>
+    <p style="margin-top:8px"><a href="../index.html">↩ عودة لصفحة العمل</a></p>
+  </footer>
+</div>
+
+<!-- Subscribe modal -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="subscribeView">
+      <h3 id="modalTitle">💎 إتمام الاشتراك</h3>
+      <p class="sub" id="modalSub">أكمل بياناتك لتفعيل عضويتك فورًا.</p>
+      <div class="modal-summary">
+        <span id="summaryPlan">—</span>
+        <span class="total num" id="summaryPrice">—</span>
+      </div>
+      <form id="subscribeForm" novalidate>
+        <div class="field">
+          <label for="subName">الاسم الكامل</label>
+          <input type="text" id="subName" placeholder="مثال: محمد العتيبي" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="subPhone">رقم الجوال</label>
+          <input type="tel" id="subPhone" placeholder="05xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="subEmail">البريد الإلكتروني</label>
+          <input type="email" id="subEmail" placeholder="name@email.com" autocomplete="email" dir="ltr" style="text-align:right">
+        </div>
+        <div class="field">
+          <label for="subPay">طريقة الدفع</label>
+          <select id="subPay">
+            <option value="بطاقة بنكية">💳 بطاقة بنكية</option>
+            <option value="Apple Pay">🍎 Apple Pay</option>
+            <option value="تحويل بنكي">🏦 تحويل بنكي</option>
+            <option value="الدفع في النادي">🏋️ الدفع في النادي</option>
+          </select>
+        </div>
+        <p class="err" id="subErr"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="confirmSubBtn">✅ تأكيد الاشتراك</button>
+        </div>
+      </form>
+    </div>
+    <div id="confirmView" class="confirm-view" style="display:none">
+      <span class="ok">🎉</span>
+      <h3>تم تفعيل عضويتك بنجاح!</h3>
+      <p id="confirmText">—</p>
+      <div><span class="ref-code num" id="refCode">FC-0000</span></div>
+      <p style="font-size:.9rem">احتفظ برقم العضوية — ستجده أيضًا في رسالة التأكيد على بريدك.</p>
+      <div class="modal-actions" style="margin-top:20px">
+        <button class="btn btn-primary" onclick="closeModal()">🏋️ يلا نبدأ التمرين</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ================= State ================= */
+var DAYS = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+var DAY_SHORT = ["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"];
+
+/* day: 0=السبت ... 6=الجمعة */
+var classes = [
+  {id:1,  day:0, name:"كروس فيت الصباح",      coach:"كابتن خالد الشمري",   time:"06:00", dur:60, cap:20, booked:14, intensity:"عالية",  icon:"🏋️", room:"القاعة أ"},
+  {id:2,  day:0, name:"يوغا الاستيقاظ",       coach:"كابتن سارة الحربي",   time:"07:30", dur:45, cap:16, booked:9,  intensity:"منخفضة", icon:"🧘", room:"استوديو اليوغا"},
+  {id:3,  day:0, name:"حديد وقوة",            coach:"كابتن عمر فاروق",     time:"17:00", dur:75, cap:18, booked:17, intensity:"عالية",  icon:"💪", room:"منطقة الأوزان"},
+  {id:4,  day:1, name:"هيت حرق الدهون",       coach:"كابتن ليلى منصور",    time:"06:30", dur:40, cap:24, booked:18, intensity:"عالية",  icon:"🔥", room:"القاعة ب"},
+  {id:5,  day:1, name:"بيلاتس للمبتدئين",     coach:"كابتن نورة القحطاني", time:"09:00", dur:50, cap:14, booked:6,  intensity:"منخفضة", icon:"🤸", room:"استوديو اليوغا"},
+  {id:6,  day:1, name:"ملاكمة ولياقة",        coach:"كابتن يوسف ناصر",     time:"19:00", dur:60, cap:16, booked:16, intensity:"عالية",  icon:"🥊", room:"حلبة الملاكمة"},
+  {id:7,  day:2, name:"دراجات داخلية",        coach:"كابتن ريم الدوسري",   time:"07:00", dur:45, cap:22, booked:11, intensity:"متوسطة", icon:"🚴", room:"قاعة الدراجات"},
+  {id:8,  day:2, name:"تمارين الجذع والبطن",  coach:"كابتن خالد الشمري",   time:"12:30", dur:35, cap:20, booked:8,  intensity:"متوسطة", icon:"🎯", room:"القاعة أ"},
+  {id:9,  day:2, name:"زومبا وطاقة",          coach:"كابتن دانة السبيعي",  time:"18:30", dur:55, cap:28, booked:21, intensity:"متوسطة", icon:"💃", room:"القاعة ب"},
+  {id:10, day:3, name:"كروس فيت متقدم",       coach:"كابتن عمر فاروق",     time:"06:00", dur:70, cap:16, booked:12, intensity:"عالية",  icon:"⚡", room:"القاعة أ"},
+  {id:11, day:3, name:"يوغا المساء والاسترخاء",coach:"كابتن سارة الحربي",  time:"20:00", dur:60, cap:18, booked:7,  intensity:"منخفضة", icon:"🌙", room:"استوديو اليوغا"},
+  {id:12, day:3, name:"سباحة ولياقة مائية",   coach:"كابتن ماجد العنزي",   time:"16:00", dur:50, cap:12, booked:5,  intensity:"متوسطة", icon:"🏊", room:"المسبح"},
+  {id:13, day:4, name:"هيت صباحي سريع",       coach:"كابتن ليلى منصور",    time:"06:30", dur:30, cap:24, booked:15, intensity:"عالية",  icon:"⏱️", room:"القاعة ب"},
+  {id:14, day:4, name:"رفع أثقال أولمبي",     coach:"كابتن يوسف ناصر",     time:"17:30", dur:80, cap:12, booked:10, intensity:"عالية",  icon:"🏆", room:"منطقة الأوزان"},
+  {id:15, day:4, name:"تمدد ومرونة",          coach:"كابتن نورة القحطاني", time:"19:30", dur:45, cap:16, booked:4,  intensity:"منخفضة", icon:"🌿", room:"استوديو اليوغا"},
+  {id:16, day:5, name:"دراجات وتحدي الجبل",   coach:"كابتن ريم الدوسري",   time:"08:00", dur:60, cap:22, booked:19, intensity:"عالية",  icon:"⛰️", room:"قاعة الدراجات"},
+  {id:17, day:5, name:"بيلاتس متقدم",         coach:"كابتن نورة القحطاني", time:"10:00", dur:55, cap:14, booked:9,  intensity:"متوسطة", icon:"✨", room:"استوديو اليوغا"},
+  {id:18, day:5, name:"كرة سلة 3×3",          coach:"كابتن ماجد العنزي",   time:"19:00", dur:70, cap:18, booked:13, intensity:"متوسطة", icon:"🏀", room:"الملعب"},
+  {id:19, day:6, name:"يوغا عائلية",          coach:"كابتن سارة الحربي",   time:"09:30", dur:50, cap:20, booked:12, intensity:"منخفضة", icon:"👨‍👩‍👧", room:"استوديو اليوغا"},
+  {id:20, day:6, name:"تحدي نهاية الأسبوع",   coach:"كابتن خالد الشمري",   time:"11:00", dur:90, cap:20, booked:20, intensity:"عالية",  icon:"🚀", room:"القاعة أ"},
+  {id:21, day:6, name:"سباحة حرة موجّهة",     coach:"كابتن ماجد العنزي",   time:"15:00", dur:60, cap:14, booked:6,  intensity:"منخفضة", icon:"💦", room:"المسبح"}
+];
+
+var plans = [
+  {id:"basic", icon:"🌱", name:"الأساسية", desc:"بداية ممتازة لبناء عادة التمرين بميزانية ذكية.",
+   monthly:149, yearly:1430,
+   features:["دخول النادي في أوقات الذروة المنخفضة","حصتان جماعيتان أسبوعيًا","غرفة تبديل وخزائن","تتبع الوزن والتقدم في التطبيق"],
+   off:["مدرب شخصي","دخول المسبح والساونا"]},
+  {id:"pro", icon:"🔥", name:"الاحترافية", desc:"الأكثر اختيارًا — كل ما تحتاجه لتقدم حقيقي ومستمر.", popular:true,
+   monthly:249, yearly:2390,
+   features:["دخول النادي على مدار الساعة","حصص جماعية غير محدودة","جلسة مدرب شخصي شهريًا","دخول المسبح والساونا","خطة تغذية أساسية","إحضار ضيف مرة شهريًا"],
+   off:[]},
+  {id:"elite", icon:"👑", name:"النخبة", desc:"تجربة متكاملة بمدرب خاص ومتابعة أسبوعية شخصية.",
+   monthly:399, yearly:3830,
+   features:["كل مزايا الاحترافية","4 جلسات مدرب شخصي شهريًا","خطة تغذية مخصصة ومتابعة أسبوعية","قياس تركيب الجسم شهريًا","إحضار ضيفين شهريًا","أولوية حجز الحصص المزدحمة"],
+   off:[]}
+];
+
+var state = {
+  selectedDay: (new Date().getDay() + 1) % 7, /* اليوم الحالي ضمن ترتيب السبت..الجمعة */
+  intensity: "all",
+  myBookings: [7],           /* حصة محجوزة مسبقًا لحسابك */
+  billing: "monthly",
+  currentPlan: null,         /* {planId, billing} */
+  pendingPlan: null,
+  streak: 12,
+  workoutsDone: 3,
+  workoutsGoal: 5,
+  checkedInToday: false,
+  weights: [
+    {date:"2026-11-07", kg:84.2},
+    {date:"2026-11-14", kg:83.5},
+    {date:"2026-11-21", kg:83.9},
+    {date:"2026-11-28", kg:82.4},
+    {date:"2026-12-05", kg:81.6},
+    {date:"2026-12-12", kg:80.8},
+    {date:"2026-12-19", kg:79.7},
+    {date:"2026-12-22", kg:79.1}
+  ],
+  goalKg: 75
+};
+
+/* ================= Helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function classById(id){ return classes.find(function(c){ return c.id === id; }); }
+function isMine(id){ return state.myBookings.indexOf(id) !== -1; }
+
+function toast(msg, type){
+  var box = $("toasts");
+  var t = document.createElement("div");
+  t.className = "toast" + (type ? " " + type : "");
+  var icon = type === "err-t" ? "⛔" : (type === "warn" ? "⚠️" : "✅");
+  t.innerHTML = "<span>" + icon + "</span><span>" + esc(msg) + "</span>";
+  box.appendChild(t);
+  setTimeout(function(){
+    t.classList.add("leaving");
+    setTimeout(function(){ t.remove(); }, 320);
+  }, 3400);
+}
+
+/* ================= Schedule ================= */
+function renderDayTabs(){
+  var todayIdx = (new Date().getDay() + 1) % 7;
+  $("dayTabs").innerHTML = DAYS.map(function(d, i){
+    var count = classes.filter(function(c){ return c.day === i; }).length;
+    var label = i === todayIdx ? "اليوم" : count + " حصص";
+    return '<button class="day-tab' + (i === state.selectedDay ? " active" : "") + '" onclick="selectDay(' + i + ')">' +
+      d + "<small>" + label + "</small></button>";
+  }).join("");
+}
+function selectDay(i){ state.selectedDay = i; renderDayTabs(); renderClasses(); }
+
+function setIntensity(val, btn){
+  state.intensity = val;
+  var chips = document.querySelectorAll("#intensityFilters .chip");
+  chips.forEach(function(c){ c.classList.toggle("active", c === btn); });
+  renderClasses();
+}
+
+function intensityClass(v){ return v === "عالية" ? "int-high" : (v === "متوسطة" ? "int-mid" : "int-low"); }
+function intensityIcon(v){ return v === "عالية" ? "🔥" : (v === "متوسطة" ? "⚡" : "🌿"); }
+
+function renderClasses(){
+  var list = classes
+    .filter(function(c){ return c.day === state.selectedDay; })
+    .filter(function(c){ return state.intensity === "all" || c.intensity === state.intensity; })
+    .sort(function(a,b){ return a.time < b.time ? -1 : 1; });
+
+  if (!list.length){
+    $("classGrid").innerHTML = '<div class="empty"><span class="big">🗓️</span>لا توجد حصص بهذه الشدة يوم ' + DAYS[state.selectedDay] + ' — جرّب شدة أخرى.</div>';
+    return;
+  }
+
+  $("classGrid").innerHTML = list.map(function(c){
+    var left = c.cap - c.booked;
+    var full = left <= 0;
+    var mine = isMine(c.id);
+    var pct = Math.round(c.booked / c.cap * 100);
+    var fillCls = full ? "full" : (left <= 3 ? "near" : "");
+    var action;
+    if (mine){
+      action = '<button class="cancel-btn" onclick="cancelBooking(' + c.id + ')">✕ إلغاء حجزي</button>';
+    } else if (full){
+      action = '<button class="book-btn" disabled>🚫 اكتملت الحصة</button>';
+    } else {
+      action = '<button class="book-btn" onclick="bookClass(' + c.id + ')">🎟️ احجز مكانك</button>';
+    }
+    return '<article class="class-card' + (mine ? " booked-mine" : "") + (full && !mine ? " is-full" : "") + '">' +
+      (mine ? '<span class="mine-badge">✓ محجوزة لك</span>' : "") +
+      '<div class="cc-top" style="margin-top:' + (mine ? "14px" : "0") + '">' +
+        '<div class="cc-icon">' + c.icon + '</div>' +
+        '<div><h3>' + esc(c.name) + '</h3><div class="cc-coach">👤 ' + esc(c.coach) + '</div></div>' +
+        '<span class="intensity ' + intensityClass(c.intensity) + '">' + intensityIcon(c.intensity) + ' ' + c.intensity + '</span>' +
+      '</div>' +
+      '<div class="cc-meta">' +
+        '<span>🕐 <b class="num">' + c.time + '</b></span>' +
+        '<span>⏳ <b class="num">' + c.dur + '</b> دقيقة</span>' +
+        '<span>📍 ' + esc(c.room) + '</span>' +
+      '</div>' +
+      '<div class="spots-bar"><div class="spots-fill ' + fillCls + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="spots-txt"><span>المحجوز <b class="num">' + c.booked + '</b> من <b class="num">' + c.cap + '</b></span>' +
+      (full
+        ? '<span class="left none">لا أماكن متبقية</span>'
+        : '<span class="left">تبقّى <b class="num">' + left + '</b> ' + (left === 1 ? "مكان" : "أماكن") + '</span>') +
+      '</div>' +
+      '<div class="cc-actions">' + action + '</div>' +
+    '</article>';
+  }).join("");
+
+  renderHeroStats();
+}
+
+function renderHeroStats(){
+  var spots = classes.reduce(function(s,c){ return s + Math.max(0, c.cap - c.booked); }, 0);
+  $("statClasses").textContent = classes.length;
+  $("statSpots").textContent = spots;
+}
+
+function bookClass(id){
+  var c = classById(id);
+  if (!c || isMine(id)) return;
+  if (c.booked >= c.cap){ toast("عذرًا، اكتملت حصة «" + c.name + "» ولا توجد أماكن متبقية.", "warn"); return; }
+  c.booked++;
+  state.myBookings.push(id);
+  renderClasses(); renderMyBookings();
+  toast("تم حجز مكانك في «" + c.name + "» يوم " + DAYS[c.day] + " الساعة " + c.time + " 🎉");
+}
+
+function cancelBooking(id){
+  var c = classById(id);
+  if (!c || !isMine(id)) return;
+  state.myBookings = state.myBookings.filter(function(x){ return x !== id; });
+  c.booked = Math.max(0, c.booked - 1);
+  renderClasses(); renderMyBookings();
+  toast("أُلغي حجزك في «" + c.name + "» وتحرّر مكانك لعضو آخر.", "warn");
+}
+
+function renderMyBookings(){
+  var mine = state.myBookings.map(classById).filter(Boolean)
+    .sort(function(a,b){ return a.day - b.day || (a.time < b.time ? -1 : 1); });
+  $("navBookingCount").textContent = mine.length ? "(" + mine.length + ")" : "";
+  $("myBookingsSub").textContent = mine.length
+    ? "لديك " + mine.length + (mine.length === 1 ? " حصة محجوزة" : " حصص محجوزة") + " هذا الأسبوع — نراك هناك!"
+    : "الحصص التي حجزت مكانك فيها.";
+  if (!mine.length){
+    $("myList").innerHTML = '<div class="empty"><span class="big">🎟️</span>لا حجوزات بعد — اختر حصتك من الجدول أعلاه واحجز مكانك.</div>';
+    return;
+  }
+  $("myList").innerHTML = mine.map(function(c){
+    return '<div class="my-card">' +
+      '<div class="cc-icon">' + c.icon + '</div>' +
+      '<div><h4>' + esc(c.name) + '</h4>' +
+      '<p>📅 ' + DAYS[c.day] + ' · 🕐 <span class="num">' + c.time + '</span> · ⏳ <span class="num">' + c.dur + '</span> دقيقة</p>' +
+      '<p>👤 ' + esc(c.coach) + ' · 📍 ' + esc(c.room) + '</p></div>' +
+      '<button class="cancel-btn" onclick="cancelBooking(' + c.id + ')">✕ إلغاء</button>' +
+    '</div>';
+  }).join("");
+}
+
+/* ================= Plans ================= */
+function setBilling(mode){
+  state.billing = mode;
+  $("toggleMonthly").classList.toggle("active", mode === "monthly");
+  $("toggleYearly").classList.toggle("active", mode === "yearly");
+  renderPlans();
+}
+
+function renderPlans(){
+  var yearly = state.billing === "yearly";
+  $("plansGrid").innerHTML = plans.map(function(p){
+    var price = yearly ? p.yearly : p.monthly;
+    var per = yearly ? "/ سنة" : "/ شهر";
+    var note = yearly
+      ? "يعادل <span class='num'>" + fmt(Math.round(p.yearly / 12)) + "</span> ر.س شهريًا — وفّرت <span class='num'>" + fmt(p.monthly * 12 - p.yearly) + "</span> ر.س"
+      : "أو <span class='num'>" + fmt(p.yearly) + "</span> ر.س سنويًا ووفّر 20%";
+    var isCurrent = state.currentPlan && state.currentPlan.planId === p.id && state.currentPlan.billing === state.billing;
+    var feats = p.features.map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") +
+                p.off.map(function(f){ return '<li class="off">' + esc(f) + "</li>"; }).join("");
+    return '<article class="plan' + (p.popular ? " popular" : "") + (isCurrent ? " current" : "") + '">' +
+      (p.popular ? '<span class="pop-badge">⭐ الأكثر اختيارًا</span>' : "") +
+      '<div class="p-icon">' + p.icon + '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<p class="p-desc">' + esc(p.desc) + '</p>' +
+      '<div class="price-row"><span class="price num">' + fmt(price) + '</span><span class="currency">ر.س</span><span class="per">' + per + '</span></div>' +
+      '<p class="price-note">' + note + '</p>' +
+      '<ul>' + feats + '</ul>' +
+      '<div class="current-badge">👑 هذه خطتك الحالية</div>' +
+      (isCurrent
+        ? '<button class="btn btn-primary sub-btn" disabled>✓ مشترك حاليًا</button>'
+        : '<button class="btn btn-primary sub-btn" onclick="openSubscribe(\'' + p.id + '\')">💎 اشترك في ' + esc(p.name) + '</button>') +
+    '</article>';
+  }).join("");
+}
+
+function openSubscribe(planId){
+  var p = plans.find(function(x){ return x.id === planId; });
+  if (!p) return;
+  state.pendingPlan = p;
+  var yearly = state.billing === "yearly";
+  $("modalTitle").textContent = p.icon + " الاشتراك في خطة " + p.name;
+  $("modalSub").textContent = "أكمل بياناتك لتفعيل عضويتك " + (yearly ? "السنوية" : "الشهرية") + " فورًا.";
+  $("summaryPlan").textContent = "خطة " + p.name + " — " + (yearly ? "سنوي" : "شهري");
+  $("summaryPrice").textContent = fmt(yearly ? p.yearly : p.monthly) + " ر.س";
+  $("subErr").textContent = "";
+  $("subscribeView").style.display = "";
+  $("confirmView").style.display = "none";
+  $("overlay").classList.add("open");
+  setTimeout(function(){ $("subName").focus(); }, 60);
+}
+function closeModal(){ $("overlay").classList.remove("open"); }
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+$("subscribeForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var p = state.pendingPlan;
+  if (!p) return;
+  var name = $("subName").value.trim();
+  var phone = $("subPhone").value.trim();
+  var email = $("subEmail").value.trim();
+  var pay = $("subPay").value;
+  var err = "";
+  if (name.length < 3) err = "من فضلك أدخل اسمك الكامل.";
+  else if (!/^0?5\d{8}$/.test(phone.replace(/[\s-]/g, ""))) err = "أدخل رقم جوال صحيحًا يبدأ بـ 05 ويتكون من 10 أرقام.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "أدخل بريدًا إلكترونيًا صحيحًا.";
+  if (err){ $("subErr").textContent = "⚠️ " + err; return; }
+  $("subErr").textContent = "";
+
+  var yearly = state.billing === "yearly";
+  state.currentPlan = { planId: p.id, billing: state.billing };
+  var ref = "FC-" + Math.floor(1000 + Math.random() * 9000) + "-" + p.id.toUpperCase();
+  $("refCode").textContent = ref;
+  $("confirmText").innerHTML =
+    "أهلًا بك <b>" + esc(name) + "</b> في خطة <b>" + esc(p.name) + "</b> (" + (yearly ? "سنوي" : "شهري") + ") بمبلغ <b class='num'>" +
+    fmt(yearly ? p.yearly : p.monthly) + "</b> ر.س عبر " + esc(pay) + ".";
+  $("subscribeView").style.display = "none";
+  $("confirmView").style.display = "";
+  $("planChip").classList.add("show");
+  $("planChipText").textContent = "خطة " + p.name;
+  renderPlans();
+  toast("🎉 تم تفعيل اشتراكك في خطة " + p.name + " — أهلًا بك في فيت كلاود!");
+});
+
+/* ================= Streak & workouts ================= */
+function renderWeekDots(){
+  var todayIdx = (new Date().getDay() + 1) % 7;
+  /* أيام منجزة هذا الأسبوع: من السبت حتى قبل اليوم + تسجيل اليوم إن تم */
+  $("weekDots").innerHTML = DAY_SHORT.map(function(d, i){
+    var done = i < todayIdx || (i === todayIdx && state.checkedInToday);
+    var mark = done ? "✓" : (i === todayIdx ? "•" : "");
+    return '<div class="wdot' + (done ? " done" : "") + '"><i>' + mark + '</i><span>' + d + '</span></div>';
+  }).join("");
+}
+
+function renderProgressSummary(){
+  $("streakNum").textContent = state.streak;
+  $("streakNum2").textContent = state.streak;
+  var done = state.workoutsDone, goal = state.workoutsGoal;
+  var pct = Math.min(100, Math.round(done / goal * 100));
+  $("ringFg").style.strokeDashoffset = (276.5 * (1 - Math.min(1, done / goal))).toFixed(1);
+  $("ringText").textContent = done + "/" + goal;
+  $("ringTitle").textContent = "أنجزت " + done + " من " + goal + " تمرينات";
+  var left = goal - done;
+  $("ringHint").textContent = left > 0
+    ? "باقي " + (left === 1 ? "تمرين واحد" : left + " تمرينات") + " وتكمل هدف الأسبوع 💪"
+    : "أكملت هدف الأسبوع — أحسنت يا بطل! 🏆";
+  $("workoutsNum").textContent = done;
+  $("workoutsFill").style.width = pct + "%";
+  $("workoutsHint").textContent = left > 0
+    ? "باقي " + (left === 1 ? "تمرين واحد" : left + " تمرينات") + " على إكمال الهدف."
+    : "هدف الأسبوع مكتمل — واصل الزخم! 🚀";
+  var btn = $("checkinBtn");
+  btn.disabled = state.checkedInToday;
+  btn.textContent = state.checkedInToday ? "✅ سجّلت تمرين اليوم — أحسنت!" : "✅ سجّلت تمرين اليوم";
+  renderWeekDots();
+}
+
+function checkIn(){
+  if (state.checkedInToday){ toast("لقد سجّلت تمرين اليوم بالفعل — عد غدًا لتمديد السلسلة 🔥", "warn"); return; }
+  state.checkedInToday = true;
+  state.streak++;
+  if (state.workoutsDone < state.workoutsGoal) state.workoutsDone++;
+  renderProgressSummary();
+  toast("🔥 أحسنت! سلسلة التزامك الآن " + state.streak + " يومًا متواصلًا.");
+}
+
+/* ================= Weight chart ================= */
+function sortedWeights(){
+  return state.weights.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+}
+function fmtDate(iso){
+  var p = iso.split("-");
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1];
+}
+
+function renderChart(){
+  var data = sortedWeights();
+  var box = $("chartBox");
+  if (!data.length){
+    box.innerHTML = '<div class="empty"><span class="big">⚖️</span>لا قياسات بعد — أضف أول قياس لوزنك بالأسفل.</div>';
+    $("statCurrent").textContent = "—"; $("statChange").textContent = "—"; $("statGoalLeft").textContent = "—";
+    $("goalFill").style.width = "0%"; $("goalText").textContent = "أضف قياسًا لبدء تتبع هدفك.";
+    $("entriesList").innerHTML = "";
+    return;
+  }
+  var W = 640, H = 280, padL = 46, padR = 18, padT = 22, padB = 38;
+  var kgs = data.map(function(d){ return d.kg; });
+  var min = Math.min.apply(null, kgs.concat([state.goalKg]));
+  var max = Math.max.apply(null, kgs);
+  var span = Math.max(2, max - min);
+  min = Math.floor(min - span * 0.12); max = Math.ceil(max + span * 0.12);
+  function X(i){ return data.length === 1 ? (padL + W - padR) / 2 : padL + i * (W - padL - padR) / (data.length - 1); }
+  function Y(v){ return padT + (max - v) / (max - min) * (H - padT - padB); }
+
+  var pts = data.map(function(d, i){ return [X(i), Y(d.kg)]; });
+  var line = pts.map(function(p, i){ return (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (H - padB) + " L" + pts[0][0].toFixed(1) + "," + (H - padB) + " Z";
+
+  var grid = "";
+  for (var g = 0; g <= 4; g++){
+    var v = min + (max - min) * g / 4, y = Y(v);
+    grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(159,216,189,.16)" stroke-dasharray="4 5"/>' +
+            '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" font-weight="700" fill="#9fd8bd">' + v.toFixed(0) + '</text>';
+  }
+  var goalY = Y(state.goalKg);
+  var goalLine = '<line x1="' + padL + '" y1="' + goalY + '" x2="' + (W - padR) + '" y2="' + goalY + '" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="7 5" opacity=".85"/>' +
+    '<text x="' + (W - padR) + '" y="' + (goalY - 7) + '" text-anchor="end" font-size="12" font-weight="900" fill="#fbbf24">الهدف ' + state.goalKg + ' كجم</text>';
+
+  var dots = pts.map(function(p, i){
+    var last = i === pts.length - 1;
+    return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (last ? 7 : 4.5) + '" fill="' + (last ? "#a3e635" : "#0e2a1d") + '" stroke="#a3e635" stroke-width="2.5">' +
+      '<title>' + data[i].kg.toFixed(1) + ' كجم — ' + fmtDate(data[i].date) + '</title></circle>' +
+      (last ? '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 14) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#a3e635">' + data[i].kg.toFixed(1) + '</text>' : "");
+  }).join("");
+
+  var xLabels = data.map(function(d, i){
+    if (data.length > 9 && i % 2 === 1 && i !== data.length - 1) return "";
+    return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#9fd8bd">' + fmtDate(d.date) + '</text>';
+  }).join("");
+
+  box.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="رسم بياني لتطور الوزن">' +
+      '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#22c55e" stop-opacity=".45"/>' +
+        '<stop offset="100%" stop-color="#22c55e" stop-opacity=".02"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#a3e635"/>' +
+      '</linearGradient></defs>' +
+      grid + goalLine +
+      '<path d="' + area + '" fill="url(#areaGrad)"/>' +
+      '<path d="' + line + '" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      dots + xLabels +
+    '</svg>';
+
+  /* stats */
+  var first = data[0].kg, current = data[data.length - 1].kg;
+  var change = current - first;
+  $("statCurrent").textContent = current.toFixed(1);
+  $("statChange").textContent = (change > 0 ? "+" : "") + change.toFixed(1);
+  $("statChange").className = "num" + (change <= 0 ? " down" : "");
+  $("statChange").style.color = change > 0 ? "var(--rose)" : "";
+  var leftKg = Math.max(0, current - state.goalKg);
+  $("statGoalLeft").textContent = leftKg.toFixed(1);
+  $("goalStart").textContent = first.toFixed(1);
+  var totalToLose = first - state.goalKg;
+  var pct = totalToLose > 0 ? Math.max(0, Math.min(100, (first - current) / totalToLose * 100)) : 100;
+  $("goalFill").style.width = pct.toFixed(0) + "%";
+  $("goalText").textContent = leftKg <= 0
+    ? "🎉 وصلت إلى هدفك " + state.goalKg + " كجم — حافظ على إنجازك!"
+    : "أنجزت " + pct.toFixed(0) + "% من الطريق — باقي " + leftKg.toFixed(1) + " كجم فقط 💪";
+
+  /* entries list (newest first) */
+  $("entriesList").innerHTML = data.slice().reverse().map(function(d){
+    var idx = data.indexOf(d);
+    var deltaHtml = '<span class="delta flat">—</span>';
+    if (idx > 0){
+      var diff = d.kg - data[idx - 1].kg;
+      var cls = diff < 0 ? "down" : (diff > 0 ? "up" : "flat");
+      var arrow = diff < 0 ? "▼" : (diff > 0 ? "▲" : "●");
+      deltaHtml = '<span class="delta ' + cls + ' num">' + arrow + " " + Math.abs(diff).toFixed(1) + '</span>';
+    }
+    return '<div class="entry"><span>⚖️</span><span class="w num">' + d.kg.toFixed(1) + ' كجم</span>' +
+      '<span class="d">' + fmtDate(d.date) + ' <span class="num">' + d.date.slice(0, 4) + '</span></span>' +
+      deltaHtml +
+      '<button type="button" class="del" title="حذف القياس" aria-label="حذف قياس ' + fmtDate(d.date) + '" onclick="deleteWeight(\'' + d.date + '\',' + d.kg + ')">✕</button></div>';
+  }).join("");
+}
+
+function deleteWeight(date, kg){
+  var i = state.weights.findIndex(function(w){ return w.date === date && w.kg === kg; });
+  if (i === -1) return;
+  state.weights.splice(i, 1);
+  renderChart();
+  toast("حُذف قياس " + kg.toFixed(1) + " كجم بتاريخ " + fmtDate(date) + ".", "warn");
+}
+
+$("weightForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var kg = parseFloat($("weightInput").value);
+  var date = $("weightDate").value;
+  if (isNaN(kg) || kg < 30 || kg > 300){ toast("أدخل وزنًا صحيحًا بين 30 و300 كجم.", "err-t"); return; }
+  if (!date){ toast("اختر تاريخ القياس.", "err-t"); return; }
+  var existing = state.weights.find(function(w){ return w.date === date; });
+  if (existing){
+    existing.kg = Math.round(kg * 10) / 10;
+    toast("حُدّث قياس " + fmtDate(date) + " إلى " + existing.kg.toFixed(1) + " كجم ⚖️");
+  } else {
+    state.weights.push({ date: date, kg: Math.round(kg * 10) / 10 });
+    toast("سُجّل وزنك الجديد " + kg.toFixed(1) + " كجم — واصل التقدم! 📈");
+  }
+  $("weightInput").value = "";
+  renderChart();
+});
+
+/* ================= Init ================= */
+(function init(){
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  $("weightDate").value = iso;
+  $("weightDate").max = iso;
+  renderDayTabs();
+  renderClasses();
+  renderMyBookings();
+  renderPlans();
+  renderProgressSummary();
+  renderChart();
+})();
+</script>
+</body>
+</html>

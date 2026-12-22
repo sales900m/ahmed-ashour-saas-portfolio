@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبورت ديسك SupportDesk — دعم العملاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --indigo:#4f46e5;--indigo2:#3730a3;--indigo3:#1e1b4b;--sky:#0ea5e9;--sky2:#38bdf8;
+  --bg:#eef2ff;--card:#fff;--ink:#172554;--muted:#64748b;--line:#e0e7ff;
+  --green:#059669;--amber:#d97706;--red:#dc2626;--radius:18px;
+  --shadow:0 10px 30px rgba(49,46,129,.10);
+}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:linear-gradient(160deg,#e0f2fe 0%,#eef2ff 45%,#f8fafc 100%);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.en{font-family:Inter,sans-serif;letter-spacing:.02em}
+.shell{display:flex;min-height:100vh}
+/* ===== Sidebar ===== */
+.sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,var(--indigo3),var(--indigo2) 55%,#312e81);color:#e0e7ff;padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--sky2),var(--indigo));display:grid;place-items:center;font-size:23px;box-shadow:0 8px 20px rgba(14,165,233,.45);flex:0 0 auto}
+.brand h1{font-size:19px;line-height:1.15;color:#fff}
+.brand small{display:block;font-size:11px;color:#a5b4fc;font-weight:600;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border:0;color:#c7d2fe;padding:11px 13px;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.18s}
+.nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav button.active{background:linear-gradient(90deg,rgba(56,189,248,.30),rgba(99,102,241,.35));color:#fff;box-shadow:inset 0 0 0 1px rgba(165,180,252,.35)}
+.nav .count{margin-inline-start:auto;background:var(--sky);color:#082f49;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 8px}
+.agent-card{margin-top:auto;background:rgba(255,255,255,.08);border:1px solid rgba(165,180,252,.28);border-radius:16px;padding:14px}
+.agent-card .row{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:0 0 auto;background:linear-gradient(135deg,var(--sky),var(--indigo))}
+.agent-card b{color:#fff;font-size:14px;display:block}
+.agent-card span{font-size:12px;color:#a5b4fc}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-inline-end:5px;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.back-link{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--indigo2);font-weight:800;font-size:13.5px;padding:11px;border-radius:12px;transition:.18s}
+.back-link:hover{background:#e0f2fe}
+/* ===== Content ===== */
+.content{flex:1;min-width:0;padding:24px 26px 34px;max-width:1560px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.topbar h2{font-size:27px;font-weight:800}
+.topbar p{color:var(--muted);font-size:14px;margin-top:3px}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill-live{background:#ecfdf5;color:var(--green);border:1px solid #a7f3d0;font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px}
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:11px 18px;font-size:14px;transition:.18s}
+.btn-primary{background:linear-gradient(135deg,var(--sky),var(--indigo));color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.30)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(79,70,229,.36)}
+.btn-ghost{background:#fff;color:var(--indigo2);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#a5b4fc;background:#eef2ff}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.stat .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:0 0 auto}
+.ic-sky{background:#e0f2fe}.ic-indigo{background:#e0e7ff}.ic-green{background:#d1fae5}.ic-amber{background:#fef3c7}
+.stat small{color:var(--muted);font-size:12.5px;font-weight:700;display:block}
+.stat b{font-size:25px;line-height:1.15}
+.stat em{font-style:normal;font-size:12px;font-weight:700}
+.up{color:var(--green)}.down{color:var(--red)}
+/* Workspace grid */
+.workspace{display:grid;grid-template-columns:372px minmax(0,1fr) 272px;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.panel-head h3{font-size:16.5px;display:flex;align-items:center;gap:8px}
+.panel-head p{color:var(--muted);font-size:12.5px;margin-top:2px}
+/* Inbox */
+.filters{padding:13px 14px;display:flex;flex-direction:column;gap:9px;border-bottom:1px solid var(--line);background:#f8faff}
+.search{position:relative}
+.search input{width:100%;padding:11px 38px 11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;background:#fff;outline:none}
+.search input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.16)}
+.search span{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.65}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600;background:#fff;color:var(--ink);outline:none;cursor:pointer}
+select:focus{border-color:var(--sky)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#a5b4fc;color:var(--indigo2)}
+.chip.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.ticket-list{max-height:640px;overflow-y:auto}
+.ticket{display:flex;gap:11px;width:100%;text-align:right;background:#fff;border:0;border-bottom:1px solid #eef2ff;padding:14px 15px;cursor:pointer;transition:.15s;position:relative}
+.ticket:hover{background:#f5f8ff}
+.ticket.active{background:linear-gradient(90deg,#e0f2fe,#eef2ff)}
+.ticket.active::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--sky),var(--indigo))}
+.t-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:0 0 auto}
+.t-body{flex:1;min-width:0}
+.t-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.t-name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-time{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.t-subject{font-size:13px;color:#334155;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.p-urgent{background:#fee2e2;color:#b91c1c}.p-high{background:#ffedd5;color:#c2410c}
+.p-medium{background:#fef9c3;color:#a16207}.p-low{background:#dcfce7;color:#15803d}
+.s-new{background:#e0f2fe;color:#0369a1}.s-progress{background:#e0e7ff;color:#4338ca}
+.s-waiting{background:#fef3c7;color:#b45309}.s-resolved{background:#d1fae5;color:#047857}
+.channel{font-size:11.5px;color:var(--muted);font-weight:700}
+.sla{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sla-ok{background:#ecfdf5;color:var(--green)}
+.sla-warn{background:#fffbeb;color:var(--amber)}
+.sla-danger{background:#fef2f2;color:var(--red)}
+.sla-over{background:var(--red);color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.62}}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:40px;display:block;margin-bottom:8px}
+/* Conversation */
+.conv-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.conv-head .who{flex:1;min-width:180px}
+.conv-head h3{font-size:16px}
+.conv-head p{color:var(--muted);font-size:12.5px;margin-top:1px}
+.thread{padding:20px 18px;display:flex;flex-direction:column;gap:14px;max-height:520px;overflow-y:auto;background:linear-gradient(180deg,#f8faff,#fff)}
+.msg{max-width:76%;display:flex;flex-direction:column;gap:4px}
+.msg .bubble{padding:12px 15px;border-radius:17px;font-size:14.5px;line-height:1.75;box-shadow:0 3px 10px rgba(49,46,129,.07)}
+.msg.customer{align-self:flex-start}
+.msg.customer .bubble{background:#fff;border:1px solid var(--line);border-start-start-radius:5px}
+.msg.agent{align-self:flex-end}
+.msg.agent .bubble{background:linear-gradient(135deg,var(--indigo),#4338ca);color:#fff;border-start-end-radius:5px}
+.msg .meta{font-size:11.5px;color:var(--muted);font-weight:600;padding:0 4px}
+.msg.agent .meta{text-align:left}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:17px;border-start-start-radius:5px;padding:12px 16px;display:none;gap:5px;align-items:center}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#a5b4fc;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.composer{border-top:1px solid var(--line);padding:14px 16px;background:#fbfcff}
+.canned-row{display:flex;gap:9px;margin-bottom:10px;align-items:center}
+.canned-row label{font-size:13px;font-weight:800;white-space:nowrap;color:var(--indigo2)}
+.canned-row select{flex:1}
+.reply-row{display:flex;gap:10px;align-items:flex-end}
+.reply-row textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;outline:none;min-height:52px;max-height:130px}
+.reply-row textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.16)}
+.send-btn{height:52px;padding:0 22px;border-radius:14px;font-size:15px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px}
+/* Detail panel */
+.detail-body{padding:16px 18px;display:flex;flex-direction:column;gap:15px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:7px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv span{color:var(--muted);font-weight:600}
+.kv b{text-align:left}
+.sla-box{border-radius:14px;padding:13px 14px;text-align:center;border:1.5px solid var(--line)}
+.sla-box small{display:block;font-weight:800;font-size:12px;color:var(--muted)}
+.sla-box b{font-size:23px;font-variant-numeric:tabular-nums}
+.sla-box.ok{background:#ecfdf5;border-color:#a7f3d0}.sla-box.ok b{color:var(--green)}
+.sla-box.warn{background:#fffbeb;border-color:#fde68a}.sla-box.warn b{color:var(--amber)}
+.sla-box.danger{background:#fef2f2;border-color:#fecaca}.sla-box.danger b{color:var(--red)}
+.resolve-btn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 8px 18px rgba(5,150,105,.28)}
+.resolve-btn:hover{transform:translateY(-1px)}
+/* CSAT */
+.csat{margin-top:16px}
+.csat-grid{display:grid;grid-template-columns:290px 1fr;gap:8px 34px;padding:18px;align-items:center}
+.csat-score{text-align:center;border-inline-end:1px solid var(--line);padding-inline-end:20px}
+.csat-score b{font-size:46px;line-height:1;color:var(--indigo2)}
+.stars{font-size:24px;letter-spacing:3px;color:#f59e0b;margin:7px 0 4px}
+.csat-score p{color:var(--muted);font-size:13px;font-weight:600}
+.bar-row{display:grid;grid-template-columns:64px 1fr 52px;gap:12px;align-items:center;padding:6px 0;font-size:13px;font-weight:700}
+.bar{height:12px;background:#eef2ff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sky2),var(--indigo));transition:width .8s ease}
+.bar-row output{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+.csat-note{padding:0 18px 17px;color:var(--muted);font-size:13px}
+.csat-note b{color:var(--green)}
+/* Toasts */
+.toasts{position:fixed;bottom:22px;inset-inline-start:22px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--indigo3);color:#fff;padding:14px 18px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 16px 36px rgba(30,27,75,.35);display:flex;gap:10px;align-items:center;animation:slideIn .3s ease;max-width:min(92vw,420px)}
+.toast.success{background:linear-gradient(135deg,#059669,#047857)}
+.toast.warn{background:linear-gradient(135deg,#d97706,#b45309)}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:1240px){.workspace{grid-template-columns:340px minmax(0,1fr)}.detail-panel{grid-column:1/-1}}
+@media(max-width:900px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;padding:16px}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:2px}
+  .nav button{white-space:nowrap;width:auto}
+  .agent-card{display:none}
+  .content{padding:18px 14px 30px}
+  .stats{grid-template-columns:1fr 1fr}
+  .workspace{grid-template-columns:1fr}
+  .ticket-list{max-height:380px}
+  .thread{max-height:440px}
+  .msg{max-width:88%}
+  .csat-grid{grid-template-columns:1fr}
+  .csat-score{border-inline-end:0;border-bottom:1px solid var(--line);padding:0 0 16px}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr}.filter-row{grid-template-columns:1fr}.reply-row{flex-direction:column;align-items:stretch}.send-btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- الشريط الجانبي -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🎧</div>
+      <h1>سبورت ديسك<small class="en">SupportDesk</small></h1>
+    </div>
+    <nav class="nav" id="sideNav">
+      <button type="button" class="active" data-nav="all">📥 صندوق التذاكر <span class="count" id="navOpenCount">0</span></button>
+      <button type="button" data-nav="جديد">✨ تذاكر جديدة</button>
+      <button type="button" data-nav="قيد المعالجة">🛠️ قيد المعالجة</button>
+      <button type="button" data-nav="بانتظار العميل">⏳ بانتظار العميل</button>
+      <button type="button" data-nav="تم الحل">✅ تم حلّها</button>
+      <button type="button" data-nav="csat">⭐ رضا العملاء</button>
+    </nav>
+    <div class="agent-card">
+      <div class="row">
+        <div class="avatar">س ع</div>
+        <div><b>سارة العتيبي</b><span><i class="dot"></i>متاحة الآن — فريق الدعم</span></div>
+      </div>
+    </div>
+    <a class="back-link" href="../index.html">↩ عودة لصفحة العمل</a>
+  </aside>
+
+  <!-- المحتوى -->
+  <main class="content">
+    <div class="topbar">
+      <div>
+        <h2>صباح الخير، سارة 👋</h2>
+        <p>إليك نظرة سريعة على تذاكر الدعم وأداء الفريق اليوم.</p>
+      </div>
+      <div class="top-actions">
+        <span class="pill-live"><i class="dot"></i>الفريق متاح — متوسط الانتظار أقل من دقيقة</span>
+        <button type="button" class="btn btn-primary" id="newTicketBtn">＋ تذكرة جديدة</button>
+      </div>
+    </div>
+
+    <!-- مؤشرات -->
+    <section class="stats" aria-label="مؤشرات الأداء">
+      <div class="stat"><div class="ic ic-sky">📬</div><div><small>تذاكر مفتوحة</small><b id="statOpen">0</b> <em class="down" id="statOpenNote"></em></div></div>
+      <div class="stat"><div class="ic ic-indigo">⚡</div><div><small>متوسط أول رد</small><b id="statResponse">—</b> <em class="up">▲ أسرع من أمس</em></div></div>
+      <div class="stat"><div class="ic ic-green">😊</div><div><small>رضا العملاء</small><b id="statCsat">—</b> <em class="up">▲ ٢٪ هذا الأسبوع</em></div></div>
+      <div class="stat"><div class="ic ic-amber">⏱️</div><div><small>الالتزام باتفاقية الخدمة</small><b id="statSla">—</b> <em id="statSlaNote"></em></div></div>
+    </section>
+
+    <div class="workspace">
+      <!-- صندوق التذاكر -->
+      <section class="panel" aria-label="صندوق التذاكر">
+        <div class="panel-head">
+          <h3>📥 صندوق التذاكر</h3>
+          <p id="inboxSummary">—</p>
+        </div>
+        <div class="filters">
+          <div class="search"><span>🔍</span><input type="search" id="searchInput" placeholder="ابحث باسم العميل أو الموضوع أو الرقم…"></div>
+          <div class="filter-row">
+            <select id="statusFilter" aria-label="تصفية حسب الحالة">
+              <option value="all">كل الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد المعالجة">قيد المعالجة</option>
+              <option value="بانتظار العميل">بانتظار العميل</option>
+              <option value="تم الحل">تم الحل</option>
+            </select>
+            <select id="priorityFilter" aria-label="تصفية حسب الأولوية">
+              <option value="all">كل الأولويات</option>
+              <option value="عاجلة">عاجلة</option>
+              <option value="عالية">عالية</option>
+              <option value="متوسطة">متوسطة</option>
+              <option value="منخفضة">منخفضة</option>
+            </select>
+          </div>
+          <div class="chips" id="quickChips">
+            <button type="button" class="chip active" data-chip="all">الكل</button>
+            <button type="button" class="chip" data-chip="urgent">🔴 عاجلة فقط</button>
+            <button type="button" class="chip" data-chip="sla">⏰ قرب انتهاء المهلة</button>
+            <button type="button" class="chip" data-chip="mine">🙋 المسندة إليّ</button>
+          </div>
+        </div>
+        <div class="ticket-list" id="ticketList"></div>
+      </section>
+
+      <!-- المحادثة -->
+      <section class="panel" aria-label="المحادثة">
+        <div class="conv-head" id="convHead"></div>
+        <div class="thread" id="thread"></div>
+        <div class="composer">
+          <div class="canned-row">
+            <label for="cannedSelect">⚡ رد جاهز:</label>
+            <select id="cannedSelect">
+              <option value="">اختر ردًا جاهزًا لإدراجه في مربع الرد…</option>
+            </select>
+          </div>
+          <div class="reply-row">
+            <textarea id="replyInput" rows="2" placeholder="اكتب ردك على العميل هنا…"></textarea>
+            <button type="button" class="btn btn-primary send-btn" id="sendBtn">إرسال الرد ➤</button>
+          </div>
+          <p class="hint">اضغط Enter للإرسال، و Shift + Enter لسطر جديد. سيصل رد العميل بعد لحظات.</p>
+        </div>
+      </section>
+
+      <!-- تفاصيل التذكرة -->
+      <aside class="panel detail-panel" aria-label="تفاصيل التذكرة">
+        <div class="panel-head"><h3>🧾 تفاصيل التذكرة</h3><p>حدّث الحالة والأولوية وستنعكس فورًا في القائمة.</p></div>
+        <div class="detail-body" id="detailBody"></div>
+      </aside>
+    </div>
+
+    <!-- رضا العملاء -->
+    <section class="panel csat" id="csatSection" aria-label="رضا العملاء">
+      <div class="panel-head">
+        <h3>⭐ رضا العملاء عن الدعم</h3>
+        <p>تقييمات آخر ٣٠ يومًا بعد إغلاق التذاكر.</p>
+      </div>
+      <div class="csat-grid">
+        <div class="csat-score">
+          <b id="csatAvg">٤٫٨</b>
+          <div class="stars" id="csatStars">★★★★★</div>
+          <p id="csatTotal">من ١٬٢٤٨ تقييمًا</p>
+        </div>
+        <div id="csatBars"></div>
+      </div>
+      <p class="csat-note">💡 أبرز ما يمدحه العملاء: <b>سرعة أول رد</b> ووضوح خطوات الحل. أكثر ملاحظة متكررة: طلب متابعة بعد الحل بيوم واحد.</p>
+    </section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ البيانات ============ */
+var AGENT = "سارة العتيبي";
+var COLORS = ["#0ea5e9","#6366f1","#8b5cf6","#ec4899","#f59e0b","#10b981","#06b6d4","#f43f5e","#84cc16"];
+var PRIORITY_CLASS = {"عاجلة":"p-urgent","عالية":"p-high","متوسطة":"p-medium","منخفضة":"p-low"};
+var STATUS_CLASS = {"جديد":"s-new","قيد المعالجة":"s-progress","بانتظار العميل":"s-waiting","تم الحل":"s-resolved"};
+
+var tickets = [
+  {id:"SD-1042",customer:"نورة القحطاني",company:"متجر لمسة",subject:"خصم مزدوج من البطاقة عند تجديد الاشتراك",priority:"عاجلة",status:"جديد",channel:"💬 محادثة مباشرة",time:"قبل ٦ دقائق",slaSec:11*60+24,assignee:AGENT,topic:"billing",
+   messages:[
+     {from:"customer",text:"مرحبًا، جدّدت اشتراكي صباح اليوم ولاحظت خصم المبلغ مرتين من بطاقتي. هل يمكنكم التحقق؟",time:"١٠:٠٢"},
+     {from:"customer",text:"المبلغ ٢٤٩ ريالًا في كل مرة، والعملية الثانية ظهرت بعد دقيقتين من الأولى.",time:"١٠:٠٣"}
+   ]},
+  {id:"SD-1041",customer:"محمد الشمري",company:"شركة الأفق للتقنية",subject:"لا أستطيع تسجيل الدخول بعد تغيير كلمة المرور",priority:"عالية",status:"قيد المعالجة",channel:"✉️ بريد إلكتروني",time:"قبل ٢٢ دقيقة",slaSec:38*60+10,assignee:AGENT,topic:"login",
+   messages:[
+     {from:"customer",text:"غيّرت كلمة المرور من رابط الاستعادة، لكن عند تسجيل الدخول تظهر رسالة أن البيانات غير صحيحة.",time:"٠٩:٤٦"},
+     {from:"agent",text:"أهلًا محمد، شكرًا لتواصلك. هل جرّبت مسح ذاكرة المتصفح المؤقتة ثم المحاولة من نافذة خاصة؟",time:"٠٩:٥١"},
+     {from:"customer",text:"جرّبت ذلك للتو وما زالت المشكلة قائمة على متصفحين مختلفين.",time:"٠٩:٥٥"}
+   ]},
+  {id:"SD-1040",customer:"ريم الحربي",company:"عيادات الشفاء",subject:"بطء شديد في تحميل صفحة التقارير",priority:"عالية",status:"جديد",channel:"💬 محادثة مباشرة",time:"قبل ٣٥ دقيقة",slaSec:52*60+40,assignee:"خالد منصور",topic:"speed",
+   messages:[
+     {from:"customer",text:"صفحة التقارير الشهرية تأخذ أكثر من دقيقة لتفتح، وأحيانًا تتوقف تمامًا. نحتاجها اليوم لاجتماع الإدارة.",time:"٠٩:٣٣"}
+   ]},
+  {id:"SD-1039",customer:"عبدالله المطيري",company:"مطاعم الذوق",subject:"طلب إضافة مستخدمين جدد إلى حساب الفريق",priority:"متوسطة",status:"بانتظار العميل",channel:"✉️ بريد إلكتروني",time:"قبل ساعة",slaSec:3*3600+14*60,assignee:AGENT,topic:"account",
+   messages:[
+     {from:"customer",text:"نرغب في إضافة خمسة موظفين من فرع الرياض إلى حسابنا، ما الخطوات؟",time:"٠٩:٠٥"},
+     {from:"agent",text:"بكل سرور عبدالله. أرسلت لك رابط دعوة الفريق، وسيصل كل موظف بريد لتفعيل حسابه. هل تفضّل صلاحيات موحّدة للجميع؟",time:"٠٩:١٢"}
+   ]},
+  {id:"SD-1038",customer:"هند الزهراني",company:"أكاديمية النور",subject:"الفاتورة الضريبية لا تظهر في حسابنا",priority:"متوسطة",status:"قيد المعالجة",channel:"📱 واتساب",time:"قبل ساعتين",slaSec:96*60,assignee:"ليان حسن",topic:"billing",
+   messages:[
+     {from:"customer",text:"دفعنا اشتراك هذا الشهر لكن الفاتورة الضريبية غير موجودة في قسم الفواتير، ونحتاجها للمحاسبة.",time:"٠٨:١٥"},
+     {from:"agent",text:"أهلًا هند، أتحقق الآن من حالة إصدار الفاتورة وسأرسلها لك فور جاهزيتها.",time:"٠٨:٢٢"}
+   ]},
+  {id:"SD-1037",customer:"فهد الدوسري",company:"مكتبة المعرفة",subject:"استفسار عن ترقية الخطة إلى الباقة الاحترافية",priority:"منخفضة",status:"جديد",channel:"✉️ بريد إلكتروني",time:"قبل ٣ ساعات",slaSec:5*3600+30*60,assignee:"غير مسندة",topic:"plan",
+   messages:[
+     {from:"customer",text:"ما الفرق بين خطتنا الحالية والباقة الاحترافية من حيث عدد المستخدمين والتقارير؟ وهل يوجد خصم سنوي؟",time:"٠٧:١٠"}
+   ]},
+  {id:"SD-1036",customer:"لمى السبيعي",company:"صالون إطلالة",subject:"إشعارات الحجوزات لا تصل إلى الجوال",priority:"عالية",status:"بانتظار العميل",channel:"📱 واتساب",time:"قبل ٤ ساعات",slaSec:-14*60-32,assignee:AGENT,topic:"notify",
+   messages:[
+     {from:"customer",text:"منذ أمس لا تصلني إشعارات الحجوزات الجديدة على الجوال، وفوّتّ علينا عميلتين.",time:"٠٦:٢٠"},
+     {from:"agent",text:"نعتذر عن ذلك لمى. فعّلنا إعادة إرسال الإشعارات لحسابك، هل يمكنك تأكيد وصول إشعار الاختبار الذي أرسلناه الآن؟",time:"٠٦:٤١"}
+   ]},
+  {id:"SD-1035",customer:"عمر فاروق",company:"شركة النقل السريع",subject:"خطأ عند تصدير تقرير الشحنات إلى ملف جداول",priority:"متوسطة",status:"قيد المعالجة",channel:"💬 محادثة مباشرة",time:"أمس ٤:٣٠ م",slaSec:2*3600+5*60,assignee:"خالد منصور",topic:"export",
+   messages:[
+     {from:"customer",text:"عند تصدير تقرير الشحنات يظهر خطأ وتتوقف العملية عند ٨٠٪ تقريبًا.",time:"أمس ٤:٣٠"},
+     {from:"agent",text:"شكرًا عمر، حدّدنا سبب التوقف في الملفات الكبيرة ونعمل على إصلاحه اليوم. سأوافيك بالتحديث.",time:"أمس ٤:٤٨"}
+   ]},
+  {id:"SD-1034",customer:"دانة العتيبي",company:"متجر ورد",subject:"شكرًا! تم حل مشكلة بوابة الدفع",priority:"منخفضة",status:"تم الحل",channel:"💬 محادثة مباشرة",time:"أمس ١:١٥ م",slaSec:0,assignee:AGENT,topic:"thanks",
+   messages:[
+     {from:"customer",text:"بوابة الدفع توقفت عن قبول الطلبات منذ الصباح، نرجو المساعدة بسرعة.",time:"أمس ١٢:٤٠"},
+     {from:"agent",text:"تم إصلاح الربط مع بوابة الدفع يا دانة، والطلبات تعمل الآن. جرّبي طلبًا واخبرينا بالنتيجة.",time:"أمس ١:٠٥"},
+     {from:"customer",text:"اشتغلت مباشرة، شكرًا جزيلًا على سرعة الاستجابة! 🌸",time:"أمس ١:١٥"}
+   ]}
+];
+
+var canned = [
+  {title:"👋 تحية وبدء المساعدة",text:"مرحبًا بك، وشكرًا لتواصلك مع فريق الدعم. أنا سارة وسأساعدك في حل هذه المشكلة خطوة بخطوة."},
+  {title:"🔍 طلب معلومات إضافية",text:"لكي نتحقق بدقة، هل يمكنك تزويدنا برقم الطلب ولقطة شاشة لرسالة الخطأ إن ظهرت لك؟"},
+  {title:"⏳ إشعار بالمتابعة",text:"ما زلنا نتابع طلبك مع الفريق المختص، وسنوافيك بتحديث خلال ساعة عمل كحد أقصى. شكرًا لصبرك."},
+  {title:"💳 تأكيد استرداد مبلغ",text:"تم تأكيد عملية الاسترداد إلى بطاقتك، وسيظهر المبلغ في حسابك خلال ٣ إلى ٥ أيام عمل حسب البنك."},
+  {title:"🔐 إعادة تعيين كلمة المرور",text:"أرسلنا رابطًا آمنًا لإعادة تعيين كلمة المرور إلى بريدك المسجل، وهو صالح لمدة ٣٠ دقيقة."},
+  {title:"✅ تأكيد الحل والإغلاق",text:"سعداء بأن المشكلة حُلّت. سنغلق هذه التذكرة الآن، ولا تتردد في التواصل معنا في أي وقت. يومك سعيد! 🌿"}
+];
+
+var csatData = [
+  {stars:5,pct:84},{stars:4,pct:11},{stars:3,pct:3},{stars:2,pct:1},{stars:1,pct:1}
+];
+
+/* ============ الحالة ============ */
+var state = {selectedId:tickets[0].id, search:"", status:"all", priority:"all", chip:"all", ticketCounter:1043};
+
+/* ============ أدوات ============ */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function initials(name){var p=name.trim().split(/\s+/);return (p[0][0]||"")+" "+(p[1]?p[1][0]:"");}
+function colorFor(name){var h=0;for(var i=0;i<name.length;i++)h+=name.charCodeAt(i);return COLORS[h%COLORS.length];}
+function nowTime(){var d=new Date();var h=d.getHours(),m=d.getMinutes();var ap=h>=12?"م":"ص";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap;}
+function selected(){for(var i=0;i<tickets.length;i++)if(tickets[i].id===state.selectedId)return tickets[i];return tickets[0];}
+
+function toast(msg,type){
+  var t=document.createElement("div");
+  t.className="toast"+(type?" "+type:"");
+  t.innerHTML="<span>"+(type==="success"?"✅":type==="warn"?"⚠️":"🔔")+"</span><span>"+esc(msg)+"</span>";
+  $("toasts").appendChild(t);
+  setTimeout(function(){t.style.opacity="0";t.style.transition="opacity .35s";setTimeout(function(){t.remove();},380);},3400);
+}
+
+/* ============ مهلة الخدمة SLA ============ */
+function slaInfo(t){
+  if(t.status==="تم الحل")return {cls:"sla-ok",box:"ok",label:"✓ أُغلقت ضمن المهلة"};
+  var s=t.slaSec, abs=Math.abs(s);
+  var h=Math.floor(abs/3600), m=Math.floor((abs%3600)/60), sec=abs%60;
+  var clock=(h>0?h+":":"")+(m<10&&h>0?"0":"")+m+":"+(sec<10?"0":"")+sec;
+  if(s<0)return {cls:"sla-over",box:"danger",label:"🔴 تجاوز المهلة بـ "+clock};
+  if(s<=15*60)return {cls:"sla-danger",box:"danger",label:"⏰ تبقّى "+clock};
+  if(s<=60*60)return {cls:"sla-warn",box:"warn",label:"⏰ تبقّى "+clock};
+  return {cls:"sla-ok",box:"ok",label:"⏰ تبقّى "+clock};
+}
+
+/* ============ المؤشرات ============ */
+function renderStats(){
+  var open=tickets.filter(function(t){return t.status!=="تم الحل";});
+  var urgent=open.filter(function(t){return t.priority==="عاجلة";}).length;
+  var within=open.filter(function(t){return t.slaSec>=0;}).length;
+  $("statOpen").textContent=open.length;
+  $("statOpenNote").textContent=urgent?("منها "+urgent+" عاجلة"):"لا توجد عاجلة 🎉";
+  $("statResponse").textContent="٤ دقائق";
+  $("statCsat").textContent="٩٦٪";
+  var pct=open.length?Math.round(within/open.length*100):100;
+  $("statSla").textContent=pct+"٪";
+  var note=$("statSlaNote");
+  note.textContent=pct>=90?"ضمن الهدف 🎯":"يحتاج متابعة";
+  note.className=pct>=90?"up":"down";
+  $("navOpenCount").textContent=open.length;
+}
+
+/* ============ قائمة التذاكر ============ */
+function filtered(){
+  return tickets.filter(function(t){
+    if(state.status!=="all"&&t.status!==state.status)return false;
+    if(state.priority!=="all"&&t.priority!==state.priority)return false;
+    if(state.chip==="urgent"&&t.priority!=="عاجلة")return false;
+    if(state.chip==="sla"&&(t.status==="تم الحل"||t.slaSec>60*60))return false;
+    if(state.chip==="mine"&&t.assignee!==AGENT)return false;
+    if(state.search){
+      var q=state.search.trim();
+      var hay=t.customer+" "+t.company+" "+t.subject+" "+t.id;
+      if(hay.indexOf(q)===-1)return false;
+    }
+    return true;
+  });
+}
+
+function renderList(){
+  var list=filtered();
+  $("inboxSummary").textContent="عرض "+list.length+" من "+tickets.length+" تذكرة — مرتبة بالأحدث";
+  if(!list.length){
+    $("ticketList").innerHTML='<div class="empty"><span class="big">🔎</span>لا توجد تذاكر مطابقة لعوامل التصفية.<br>جرّب تعديل البحث أو الحالة.</div>';
+    return;
+  }
+  $("ticketList").innerHTML=list.map(function(t){
+    var sla=slaInfo(t);
+    return '<button type="button" class="ticket'+(t.id===state.selectedId?" active":"")+'" data-id="'+t.id+'">'
+      +'<span class="t-avatar" style="background:'+colorFor(t.customer)+'">'+esc(initials(t.customer))+'</span>'
+      +'<span class="t-body">'
+      +'<span class="t-top"><span class="t-name">'+esc(t.customer)+'</span><span class="t-time">'+esc(t.time)+'</span></span>'
+      +'<span class="t-subject" style="display:block">'+esc(t.subject)+'</span>'
+      +'<span class="t-meta">'
+      +'<span class="badge '+PRIORITY_CLASS[t.priority]+'">'+esc(t.priority)+'</span>'
+      +'<span class="badge '+STATUS_CLASS[t.status]+'">'+esc(t.status)+'</span>'
+      +'<span class="channel">'+esc(t.channel)+'</span>'
+      +'<span class="sla '+sla.cls+'" data-sla="'+t.id+'">'+sla.label+'</span>'
+      +'</span></span></button>';
+  }).join("");
+  var nodes=$("ticketList").querySelectorAll(".ticket");
+  for(var i=0;i<nodes.length;i++){
+    nodes[i].addEventListener("click",function(){selectTicket(this.getAttribute("data-id"));});
+  }
+}
+
+/* ============ المحادثة ============ */
+function renderConversation(){
+  var t=selected();
+  $("convHead").innerHTML=
+    '<span class="t-avatar" style="background:'+colorFor(t.customer)+'">'+esc(initials(t.customer))+'</span>'
+    +'<div class="who"><h3>'+esc(t.subject)+'</h3>'
+    +'<p>'+esc(t.customer)+' — '+esc(t.company)+' · <span class="en">'+t.id+'</span> · '+esc(t.channel)+'</p></div>'
+    +'<span class="badge '+PRIORITY_CLASS[t.priority]+'">'+esc(t.priority)+'</span>'
+    +'<span class="badge '+STATUS_CLASS[t.status]+'">'+esc(t.status)+'</span>';
+  var html=t.messages.map(function(m){
+    var who=m.from==="agent"?AGENT+" (الدعم)":t.customer;
+    return '<div class="msg '+m.from+'"><div class="bubble">'+esc(m.text)+'</div>'
+      +'<div class="meta">'+esc(who)+' · '+esc(m.time)+'</div></div>';
+  }).join("");
+  html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  $("thread").innerHTML=html;
+  $("thread").scrollTop=$("thread").scrollHeight;
+}
+
+/* ============ لوحة التفاصيل ============ */
+function optionsHtml(values,current){
+  return values.map(function(v){
+    return '<option value="'+v+'"'+(v===current?" selected":"")+'>'+v+'</option>';
+  }).join("");
+}
+function renderDetail(){
+  var t=selected(), sla=slaInfo(t);
+  $("detailBody").innerHTML=
+    '<div class="sla-box '+sla.box+'" id="slaBox"><small>مهلة اتفاقية الخدمة (SLA)</small><b id="slaBig">'+sla.label.replace("⏰ ","").replace("🔴 ","")+'</b></div>'
+    +'<div class="field"><label for="statusSelect">حالة التذكرة</label>'
+    +'<select id="statusSelect">'+optionsHtml(["جديد","قيد المعالجة","بانتظار العميل","تم الحل"],t.status)+'</select></div>'
+    +'<div class="field"><label for="prioritySelect">الأولوية</label>'
+    +'<select id="prioritySelect">'+optionsHtml(["عاجلة","عالية","متوسطة","منخفضة"],t.priority)+'</select></div>'
+    +'<div class="field"><label for="assigneeSelect">المسندة إلى</label>'
+    +'<select id="assigneeSelect">'+optionsHtml([AGENT,"خالد منصور","ليان حسن","غير مسندة"],t.assignee)+'</select></div>'
+    +'<div>'
+    +'<div class="kv"><span>رقم التذكرة</span><b class="en">'+t.id+'</b></div>'
+    +'<div class="kv"><span>العميل</span><b>'+esc(t.customer)+'</b></div>'
+    +'<div class="kv"><span>الشركة</span><b>'+esc(t.company)+'</b></div>'
+    +'<div class="kv"><span>قناة التواصل</span><b>'+esc(t.channel)+'</b></div>'
+    +'<div class="kv"><span>وقت الإنشاء</span><b>'+esc(t.time)+'</b></div>'
+    +'<div class="kv"><span>عدد الرسائل</span><b>'+t.messages.length+'</b></div>'
+    +'</div>'
+    +(t.status!=="تم الحل"
+      ?'<button type="button" class="btn resolve-btn" id="resolveBtn">✅ تحديد كمحلولة وإغلاق</button>'
+      :'<button type="button" class="btn btn-ghost" id="reopenBtn" style="width:100%">↩ إعادة فتح التذكرة</button>');
+
+  $("statusSelect").addEventListener("change",function(){
+    t.status=this.value;
+    if(t.status==="تم الحل"&&t.slaSec<0)t.slaSec=0;
+    refresh();
+    toast("حُدّثت حالة التذكرة "+t.id+" إلى «"+t.status+"»","success");
+  });
+  $("prioritySelect").addEventListener("change",function(){
+    t.priority=this.value;
+    refresh();
+    toast("حُدّثت أولوية التذكرة "+t.id+" إلى «"+t.priority+"»");
+  });
+  $("assigneeSelect").addEventListener("change",function(){
+    t.assignee=this.value;
+    renderList();
+    toast("أُسندت التذكرة "+t.id+" إلى "+t.assignee);
+  });
+  var rb=$("resolveBtn");
+  if(rb)rb.addEventListener("click",function(){
+    t.status="تم الحل";if(t.slaSec<0)t.slaSec=0;
+    t.messages.push({from:"agent",text:"تم حل المشكلة وإغلاق التذكرة. شكرًا لتواصلك معنا، ونتمنى لك يومًا سعيدًا! 🌿",time:nowTime()});
+    refresh();
+    toast("أُغلقت التذكرة "+t.id+" بنجاح 🎉","success");
+  });
+  var ro=$("reopenBtn");
+  if(ro)ro.addEventListener("click",function(){
+    t.status="قيد المعالجة";t.slaSec=2*3600;
+    refresh();
+    toast("أُعيد فتح التذكرة "+t.id,"warn");
+  });
+}
+
+function refresh(){renderStats();renderList();renderConversation();renderDetail();}
+
+function selectTicket(id){
+  state.selectedId=id;
+  renderList();renderConversation();renderDetail();
+  if(window.innerWidth<=900){
+    document.querySelector(".thread").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
+/* ============ رد العميل التلقائي ============ */
+function customerReply(t,agentText){
+  var txt=agentText;
+  if(/استرداد|المبلغ|بطاق/.test(txt))return "ممتاز، شكرًا لتوضيح موعد الاسترداد. سأتحقق من حسابي وأؤكد لكم عند وصول المبلغ.";
+  if(/كلمة المرور|رابط/.test(txt))return "وصلني الرابط الآن وسأجرّبه مباشرة. شكرًا لسرعة ردكم!";
+  if(/شكر|سعداء|يومك سعيد/.test(txt))return "العفو، وشكرًا لكم على حسن التعامل. تجربة دعم رائعة كالعادة ⭐";
+  var byTopic={
+    billing:"شكرًا للمتابعة السريعة. هل سيصلكم تأكيد كتابي بالعملية على بريدي أيضًا؟",
+    login:"جرّبت الخطوة التي ذكرتِها، وسأعلمك بالنتيجة بعد دقائق. شكرًا لاهتمامك.",
+    speed:"شكرًا، بدأت الصفحة تفتح أسرع قليلًا. هل انتهى الإصلاح بالكامل أم ما زال قيد التنفيذ؟",
+    account:"تمام، أرسلت الدعوات إلى الفريق. هل يمكنهم البدء اليوم أم يحتاجون تفعيلًا من جهتكم؟",
+    plan:"شكرًا للتوضيح، سأعرض المقارنة على الإدارة اليوم وأعود إليكم بقرار الترقية.",
+    notify:"وصل إشعار الاختبار الآن 🎉 سأراقب حجوزات اليوم وأؤكد لكم إن عادت المشكلة.",
+    export:"شكرًا للتحديث، سأعيد محاولة التصدير بعد ساعة وأخبركم بالنتيجة.",
+    thanks:"سعيدة جدًا بالخدمة، سأقيّم التجربة بخمس نجوم 🌸"
+  };
+  return byTopic[t.topic]||"شكرًا جزيلًا على الرد السريع والواضح، هذا يحل مشكلتي. أقدّر اهتمامكم 🙏";
+}
+
+function sendReply(){
+  var input=$("replyInput"), text=input.value.trim();
+  if(!text){toast("اكتب نص الرد أولًا قبل الإرسال","warn");input.focus();return;}
+  var t=selected();
+  t.messages.push({from:"agent",text:text,time:nowTime()});
+  if(t.status==="جديد")t.status="قيد المعالجة";
+  input.value="";
+  refresh();
+  toast("أُرسل ردك إلى "+t.customer+" ✉️","success");
+  var typing=$("typing");
+  if(typing){typing.classList.add("show");$("thread").scrollTop=$("thread").scrollHeight;}
+  setTimeout(function(){
+    t.messages.push({from:"customer",text:customerReply(t,text),time:nowTime()});
+    if(t.status==="بانتظار العميل")t.status="قيد المعالجة";
+    refresh();
+    toast("ردّ جديد من "+t.customer+" على التذكرة "+t.id);
+  },2000);
+}
+
+/* ============ رضا العملاء ============ */
+function renderCsat(){
+  $("csatBars").innerHTML=csatData.map(function(r){
+    var label=r.stars===5?"٥ نجوم":r.stars===4?"٤ نجوم":r.stars===3?"٣ نجوم":r.stars===2?"نجمتان":"نجمة";
+    return '<div class="bar-row"><span>'+label+' ⭐</span>'
+      +'<span class="bar"><i style="width:'+r.pct+'%"></i></span>'
+      +'<output>'+r.pct+'٪</output></div>';
+  }).join("");
+}
+
+/* ============ الردود الجاهزة ============ */
+function initCanned(){
+  var sel=$("cannedSelect");
+  canned.forEach(function(c,i){
+    var o=document.createElement("option");
+    o.value=String(i);o.textContent=c.title;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change",function(){
+    if(this.value==="")return;
+    var input=$("replyInput");
+    input.value=(input.value.trim()?input.value.trim()+"\n":"")+canned[Number(this.value)].text;
+    this.value="";
+    input.focus();
+    toast("أُدرج الرد الجاهز في مربع الرد ⚡");
+  });
+}
+
+/* ============ أحداث الواجهة ============ */
+function initEvents(){
+  $("searchInput").addEventListener("input",function(){state.search=this.value;renderList();});
+  $("statusFilter").addEventListener("change",function(){state.status=this.value;renderList();});
+  $("priorityFilter").addEventListener("change",function(){state.priority=this.value;renderList();});
+  var chips=$("quickChips").querySelectorAll(".chip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.classList.remove("active");});
+      chip.classList.add("active");
+      state.chip=chip.getAttribute("data-chip");
+      renderList();
+    });
+  });
+  var navBtns=$("sideNav").querySelectorAll("button");
+  navBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      navBtns.forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      var v=btn.getAttribute("data-nav");
+      if(v==="csat"){$("csatSection").scrollIntoView({behavior:"smooth"});return;}
+      state.status=v;
+      $("statusFilter").value=v;
+      renderList();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  $("sendBtn").addEventListener("click",sendReply);
+  $("replyInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendReply();}
+  });
+  $("newTicketBtn").addEventListener("click",function(){
+    var samples=[
+      {customer:"سارة الحمدان",company:"بوتيك ألوان",subject:"تغيير البريد المسجل في الحساب",topic:"account",text:"مرحبًا، أرغب في تغيير البريد الإلكتروني المسجل إلى بريد الشركة الجديد. ما الخطوات؟"},
+      {customer:"يوسف ناصر",company:"مقهى ركن",subject:"استفسار عن تقارير المبيعات اليومية",topic:"plan",text:"هل يمكن إرسال تقرير المبيعات اليومي تلقائيًا إلى بريدي كل صباح؟"},
+      {customer:"آية محمود",company:"استوديو تصميم",subject:"رفع ملفات كبيرة يتوقف عند المنتصف",topic:"speed",text:"عند رفع ملفات التصميم الكبيرة يتوقف الرفع عند المنتصف تقريبًا، هل توجد طريقة بديلة؟"}
+    ];
+    var s=samples[Math.floor(Math.random()*samples.length)];
+    var t={id:"SD-"+(state.ticketCounter++),customer:s.customer,company:s.company,subject:s.subject,
+      priority:"متوسطة",status:"جديد",channel:"💬 محادثة مباشرة",time:"الآن",
+      slaSec:60*60,assignee:"غير مسندة",topic:s.topic,
+      messages:[{from:"customer",text:s.text,time:nowTime()}]};
+    tickets.unshift(t);
+    state.status="all";$("statusFilter").value="all";
+    state.priority="all";$("priorityFilter").value="all";
+    state.search="";$("searchInput").value="";
+    state.selectedId=t.id;
+    refresh();
+    toast("وصلت تذكرة جديدة "+t.id+" من "+t.customer+" 📬");
+  });
+}
+
+/* ============ عدّاد مهلة الخدمة ============ */
+function tickSla(){
+  var changed=false;
+  tickets.forEach(function(t){
+    if(t.status!=="تم الحل"){t.slaSec--;changed=true;}
+  });
+  if(!changed)return;
+  tickets.forEach(function(t){
+    var nodes=document.querySelectorAll('[data-sla="'+t.id+'"]');
+    var sla=slaInfo(t);
+    nodes.forEach(function(n){n.className="sla "+sla.cls;n.textContent=sla.label;});
+  });
+  var t=selected(), sla=slaInfo(t), box=$("slaBox"), big=$("slaBig");
+  if(box&&big){
+    box.className="sla-box "+sla.box;
+    big.textContent=sla.label.replace("⏰ ","").replace("🔴 ","");
+  }
+}
+
+/* ============ الإقلاع ============ */
+initCanned();
+initEvents();
+refresh();
+renderCsat();
+setInterval(tickSla,1000);
+setTimeout(function(){toast("مرحبًا سارة 👋 لديك تذاكر عاجلة بانتظار أول رد");},600);
+</script>
+</body>
+</html>

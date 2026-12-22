@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوكلي | Bookly — حجز فنادق فاخرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1220;--navy2:#121c30;--char:#1a2233;--gold:#c9a45c;--gold2:#e8cf8f;--gold3:#9a7b3f;--cream:#f6f0e2;--muted:#a9b2c3;--line:rgba(201,164,92,.28);--ok:#3ecf8e;--bad:#ff7a7a;--card:#141e33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--navy);color:var(--cream);line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.wrap{max-width:1220px;margin:auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:'Amiri',serif}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:48px;height:48px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 35% 30%,#2a3a5c,#0b1220);color:var(--gold2)}
+.logo b{font-family:'Amiri',serif;font-size:30px;color:var(--gold2);line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:var(--muted)}
+nav.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:500}
+nav.links a:hover{color:var(--gold2)}
+.backlink{border:1px solid var(--line);padding:8px 16px;border-radius:999px;color:var(--gold2);font-size:14px}
+.backlink:hover{background:rgba(201,164,92,.12)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(201,164,92,.28),transparent 60%),radial-gradient(700px 500px at 5% 110%,rgba(46,74,140,.5),transparent 60%),linear-gradient(160deg,#0b1220 20%,#16233f 70%,#1d2c4d);padding:64px 0 56px}
+.hero:before{content:"✦ ✦ ✦";position:absolute;top:26px;left:6%;color:rgba(232,207,143,.35);letter-spacing:18px;font-size:14px}
+.hero .kicker{color:var(--gold);letter-spacing:2px;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.25;margin:8px 0}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.sub{color:var(--muted);max-width:640px;font-size:18px}
+.searchbar{margin-top:34px;background:rgba(246,240,226,.97);color:#1a2233;border-radius:18px;padding:18px;display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1.2fr auto;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid var(--gold)}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--gold3);margin-bottom:4px}
+.field input,.field select{width:100%;padding:11px 12px;border:1.5px solid #ddd2b8;border-radius:10px;background:#fff;font-size:15px;color:#1a2233}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1c1607;border:none;padding:13px 28px;border-radius:12px;font-weight:900;font-size:16px;box-shadow:0 8px 22px rgba(201,164,92,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,164,92,.45)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none}
+.btn.small{padding:9px 18px;font-size:14px}
+.btn.danger{background:transparent;border:1.5px solid #b04a4a;color:#ff9a9a;box-shadow:none}
+.searchbar .btn{align-self:end;height:48px}
+.hero-stats{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.hero-stats div b{font-size:26px;color:var(--gold2);display:block;line-height:1.2}
+.hero-stats div span{color:var(--muted);font-size:13px}
+#searchMsg{margin-top:14px;color:var(--gold2);font-weight:700;min-height:26px}
+/* sections */
+section{padding:56px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);color:var(--cream)}
+.sec-head h2 em{color:var(--gold2);font-style:normal}
+.sec-head p{color:var(--muted)}
+.rule{width:84px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px;margin-top:6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--navy2);color:var(--cream);padding:8px 18px;border-radius:999px;font-weight:700}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c1607;border-color:var(--gold)}
+/* rooms */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.room{background:linear-gradient(180deg,var(--card),#101828);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.room:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.visual{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}
+.visual .big{font-size:78px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));z-index:2}
+.visual:after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(transparent,rgba(11,18,32,.75))}
+.visual .arch{position:absolute;width:210px;height:210px;border:1.5px solid rgba(232,207,143,.55);border-radius:110px 110px 0 0;bottom:-46px}
+.visual .arch2{width:270px;height:270px;border-color:rgba(232,207,143,.25);bottom:-76px}
+.city-tag{position:absolute;top:14px;inset-inline-start:14px;z-index:3;background:rgba(11,18,32,.78);border:1px solid var(--gold);color:var(--gold2);padding:3px 14px;border-radius:999px;font-size:13px;font-weight:800}
+.rate-tag{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:rgba(11,18,32,.78);color:#ffd97a;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800}
+.room-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room-body h3{font-size:25px;line-height:1.35}
+.hotel{color:var(--gold);font-weight:700;font-size:14px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.amen{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+.amen span{font-size:12.5px;border:1px solid rgba(201,164,92,.35);color:#e6d9b8;padding:2px 10px;border-radius:999px;background:rgba(201,164,92,.07)}
+.price-row{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.price b{font-size:27px;color:var(--gold2)}
+.price span{color:var(--muted);font-size:13px}
+.card-btns{display:flex;gap:10px;margin-top:14px}
+.card-btns .btn{flex:1}
+.avail-note{font-size:13px;color:var(--ok);font-weight:700}
+.cal-box{display:none;padding:0 20px 20px}
+.cal-box.open{display:block}
+/* calendar */
+.cal{background:#0d1626;border:1px solid var(--line);border-radius:14px;padding:14px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-head b{color:var(--gold2);font-size:16px}
+.cal-nav{background:transparent;border:1px solid var(--line);color:var(--gold2);width:32px;height:32px;border-radius:50%;font-size:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal-grid .dow{font-size:12px;color:var(--muted);font-weight:800;padding:3px 0}
+.day{padding:8px 0;border-radius:9px;font-size:14px;border:1px solid transparent;background:rgba(62,207,142,.09);color:#c9f2dd;cursor:pointer}
+.day:hover{border-color:var(--gold)}
+.day.booked{background:rgba(255,122,122,.13);color:#ff9a9a;text-decoration:line-through;cursor:not-allowed}
+.day.past{background:transparent;color:#5b657a;cursor:not-allowed}
+.day.sel{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c1607;font-weight:900}
+.day.inrange{background:rgba(201,164,92,.3);color:var(--gold2);font-weight:800}
+.day.blank{background:transparent;cursor:default}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+/* bookings */
+#mybookings{background:linear-gradient(180deg,#0e1729,#0b1220);border-top:1px solid var(--line)}
+.bk-card{background:linear-gradient(180deg,var(--card),#101828);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.bk-card h3{font-size:24px}
+.bk-code{font-family:monospace;letter-spacing:2px;background:rgba(201,164,92,.14);border:1px dashed var(--gold);color:var(--gold2);padding:4px 14px;border-radius:9px;font-weight:800;direction:ltr;display:inline-block}
+.bk-meta{color:var(--muted);font-size:14.5px;display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.bk-side{text-align:left;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.bk-side .total{font-size:23px;color:var(--gold2);font-weight:900}
+.empty{text-align:center;padding:54px 20px;border:1.5px dashed var(--line);border-radius:20px;color:var(--muted)}
+.empty .big{font-size:56px;display:block;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center;font-size:14px}
+footer b{color:var(--gold2);font-family:'Amiri',serif;font-size:22px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(4,8,16,.78);backdrop-filter:blur(5px);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 14px}
+.overlay.open{display:flex}
+.modal{background:linear-gradient(180deg,#16223c,#0f1930);border:1px solid var(--gold);border-radius:22px;max-width:760px;width:100%;padding:28px;box-shadow:0 34px 90px rgba(0,0,0,.6);animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:6px}
+.modal-head h3{font-size:30px;line-height:1.3}
+.x{background:transparent;border:1px solid var(--line);color:var(--cream);width:38px;height:38px;border-radius:50%;font-size:18px;flex:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.form-grid .field label{color:var(--gold2)}
+.form-grid .field input,.form-grid .field select{background:#0d1626;border-color:var(--line);color:var(--cream);color-scheme:dark}
+.summary{background:#0d1626;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.summary .row{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.summary .row b{color:var(--cream)}
+.summary .grand{border-top:1px dashed var(--line);margin-top:8px;padding-top:12px;font-size:19px}
+.summary .grand b{color:var(--gold2);font-size:24px}
+.err{display:none;background:rgba(255,122,122,.12);border:1px solid #b04a4a;color:#ffb1b1;border-radius:11px;padding:11px 15px;margin-top:14px;font-weight:700}
+.err.show{display:block}
+.success{text-align:center;padding:14px 4px}
+.success .seal{width:92px;height:92px;margin:0 auto 14px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 35% 30%,rgba(201,164,92,.4),transparent)}
+.success h3{font-size:34px;color:var(--gold2)}
+.success .bk-code{font-size:22px;padding:8px 26px;margin:12px 0}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translateX(50%) translateY(90px);background:#16233f;border:1px solid var(--gold);color:var(--cream);padding:14px 26px;border-radius:14px;z-index:200;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.55);transition:.35s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(50%) translateY(0)}
+@media(max-width:900px){.searchbar{grid-template-columns:1fr 1fr}.searchbar .btn{grid-column:1/-1}}
+@media(max-width:560px){.searchbar,.form-grid{grid-template-columns:1fr}.nav{justify-content:center;text-align:center}.bk-side{align-items:flex-start;text-align:right}.modal{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">♛</span><span><b>بوكلي</b><small>BOOKLY HOTELS</small></span></a>
+    <nav class="links">
+      <a href="#rooms">الغرف والأجنحة</a>
+      <a href="#mybookings">حجوزاتي</a>
+      <a href="#search">ابحث عن إقامتك</a>
+    </nav>
+    <a class="backlink" href="../index.html">عودة لصفحة العمل</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">✦ إقامات تليق بذوقك ✦</div>
+    <h1>احجز جناحك الفاخر<br>في أرقى مدن <em>المملكة</em></h1>
+    <p class="sub">من أبراج الرياض إلى شاطئ جدة، ومن صخور العُلا إلى كورنيش الدمام — اختر مدينتك وتواريخك وعدد ضيوفك، ودَع بوكلي يرتب لك إقامة لا تُنسى.</p>
+
+    <form class="searchbar" id="search">
+      <div class="field"><label for="sCity">🏙️ المدينة</label>
+        <select id="sCity">
+          <option value="">كل المدن</option>
+          <option>الرياض</option><option>جدة</option><option>العُلا</option><option>الدمام</option>
+        </select></div>
+      <div class="field"><label for="sIn">📅 تاريخ الوصول</label><input type="date" id="sIn"></div>
+      <div class="field"><label for="sOut">📅 تاريخ المغادرة</label><input type="date" id="sOut"></div>
+      <div class="field"><label for="sGuests">👥 عدد الضيوف</label>
+        <select id="sGuests"><option value="1">ضيف واحد</option><option value="2" selected>ضيفان</option><option value="3">3 ضيوف</option><option value="4">4 ضيوف</option><option value="5">5 ضيوف</option><option value="6">6 ضيوف</option></select></div>
+      <button class="btn" type="submit">ابحث الآن 🔍</button>
+    </form>
+    <div id="searchMsg"></div>
+
+    <div class="hero-stats">
+      <div><b>8</b><span>غرف وأجنحة مختارة</span></div>
+      <div><b>4</b><span>مدن سعودية</span></div>
+      <div><b>4.9 ★</b><span>متوسط تقييم النزلاء</span></div>
+      <div><b>24/7</b><span>خدمة كونسيرج</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>الغرف <em>والأجنحة</em></h2><div class="rule"></div><p id="roomsCount"></p></div>
+      <div class="filters" id="cityFilters">
+        <button class="chip on" data-city="">كل المدن</button>
+        <button class="chip" data-city="الرياض">الرياض</button>
+        <button class="chip" data-city="جدة">جدة</button>
+        <button class="chip" data-city="العُلا">العُلا</button>
+        <button class="chip" data-city="الدمام">الدمام</button>
+      </div>
+    </div>
+    <div class="grid" id="roomsGrid"></div>
+    <div class="empty" id="noRooms" style="display:none"><span class="big">🛎️</span><h3 class="serif" style="font-size:28px;color:var(--gold2)">لا توجد غرف مطابقة</h3><p>جرّب تغيير المدينة أو التواريخ أو عدد الضيوف.</p></div>
+  </div>
+</section>
+
+<section id="mybookings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2><em>حجوزاتي</em></h2><div class="rule"></div><p>حجوزاتك المؤكدة في بوكلي — يمكنك إلغاء أي حجز لتحرير تواريخه فورًا.</p></div>
+    </div>
+    <div id="bookingsList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>بوكلي</b> ✦ Bookly Hotels<br>إقامات فاخرة في الرياض وجدة والعُلا والدمام — كونسيرج على مدار الساعة: <span dir="ltr">9200 12345</span></div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+function iso(d){var y=d.getFullYear(),m=("0"+(d.getMonth()+1)).slice(-2),da=("0"+d.getDate()).slice(-2);return y+"-"+m+"-"+da;}
+function addDays(base,n){var d=new Date(base.getFullYear(),base.getMonth(),base.getDate());d.setDate(d.getDate()+n);return d;}
+function parseISO(s){if(!s)return null;var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function nightsBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/86400000);}
+function fmt(n){return n.toLocaleString("en-US");}
+function fmtDate(s){return parseISO(s).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+var TODAY=new Date();TODAY=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());
+function bookedOffsets(list){return list.map(function(n){return iso(addDays(TODAY,n));});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- seeded rooms ---------- */
+var rooms=[
+ {id:1,name:"جناح البرج الملكي",hotel:"فندق قصر الرياض",city:"الرياض",price:1850,capacity:4,size:120,rating:4.9,emoji:"👑",grad:"linear-gradient(150deg,#2b3f6e,#101c36 60%,#3a2f14)",amen:["إطلالة برج المملكة","جاكوزي خاص","إفطار ملكي","صالة تنفيذية","موقف خاص"],booked:bookedOffsets([2,3,4,9,10,16,17,18])},
+ {id:2,name:"غرفة ديلوكس العاصمة",hotel:"فندق قصر الرياض",city:"الرياض",price:720,capacity:2,size:46,rating:4.7,emoji:"🌃",grad:"linear-gradient(150deg,#3d4a7a,#141e38 60%,#241d0d)",amen:["سرير كينج","إفطار","نادي صحي","إنترنت فائق السرعة"],booked:bookedOffsets([1,5,6,12,20,21])},
+ {id:3,name:"جناح الكورنيش البحري",hotel:"منتجع أمواج جدة",city:"جدة",price:1490,capacity:3,size:95,rating:4.9,emoji:"🌊",grad:"linear-gradient(150deg,#0f4c5c,#0a2438 60%,#3a2f14)",amen:["شرفة على البحر الأحمر","حوض سباحة خاص","إفطار","سبا"],booked:bookedOffsets([3,4,5,11,12,19])},
+ {id:4,name:"غرفة عائلية على الشاطئ",hotel:"منتجع أمواج جدة",city:"جدة",price:890,capacity:5,size:78,rating:4.6,emoji:"🐚",grad:"linear-gradient(150deg,#14606e,#0d2b3d 60%,#2e2410)",amen:["سريران مزدوجان","وصول مباشر للشاطئ","إفطار عائلي","ألعاب أطفال"],booked:bookedOffsets([2,7,8,14,15,22,23])},
+ {id:5,name:"فيلا الصحراء الحجرية",hotel:"منتجع مرايا العُلا",city:"العُلا",price:2600,capacity:6,size:210,rating:5.0,emoji:"🏜️",grad:"linear-gradient(150deg,#7a4a21,#2e1c10 60%,#14100a)",amen:["مسبح خاص","إطلالة الجبال الصخرية","عشاء بدوي","جولة أثرية","نار مخيم"],booked:bookedOffsets([4,5,6,7,13,14,21,22])},
+ {id:6,name:"جناح الواحة الصخري",hotel:"منتجع مرايا العُلا",city:"العُلا",price:1320,capacity:2,size:64,rating:4.8,emoji:"🌴",grad:"linear-gradient(150deg,#8a5a2b,#33200f 60%,#101a14)",amen:["تراس خاص","إطلالة الوادي","إفطار","دراجات جبلية"],booked:bookedOffsets([1,2,8,9,17,18])},
+ {id:7,name:"جناح الخليج التنفيذي",hotel:"فندق لؤلؤة الدمام",city:"الدمام",price:980,capacity:3,size:72,rating:4.7,emoji:"⚓",grad:"linear-gradient(150deg,#1d4e5f,#10233a 60%,#33270f)",amen:["إطلالة الخليج","صالة أعمال","إفطار","نقل للمطار"],booked:bookedOffsets([3,10,11,18,19,25])},
+ {id:8,name:"غرفة اللؤلؤة الكلاسيكية",hotel:"فندق لؤلؤة الدمام",city:"الدمام",price:540,capacity:2,size:38,rating:4.5,emoji:"🦪",grad:"linear-gradient(150deg,#37506e,#131f36 60%,#2a2110)",amen:["سرير كوين","إفطار","صالة رياضية","خدمة غرف"],booked:bookedOffsets([2,3,9,15,16,24])}
+];
+var bookings=[];
+var TAX_RATE=0.15, FEE_RATE=0.05;
+var filter={city:"",guests:2,checkin:"",checkout:""};
+
+/* ---------- availability & pricing ---------- */
+function overlap(room,ci,co){
+  var d=parseISO(ci),end=parseISO(co);
+  while(d<end){if(room.booked.indexOf(iso(d))>-1)return true;d=addDays(d,1);}
+  return false;
+}
+function priceBreakdown(room,ci,co){
+  var n=nightsBetween(ci,co),sub=n*room.price,tax=Math.round(sub*TAX_RATE),fee=Math.round(sub*FEE_RATE);
+  return{nights:n,sub:sub,tax:tax,fee:fee,total:sub+tax+fee};
+}
+function roomById(id){for(var i=0;i<rooms.length;i++)if(rooms[i].id===id)return rooms[i];return null;}
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3400);}
+
+/* ---------- calendar ---------- */
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DOW=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function calendarHTML(room,year,month,ci,co,clickable){
+  var first=new Date(year,month,1),startDay=first.getDay(),days=new Date(year,month+1,0).getDate();
+  var h='<div class="cal"><div class="cal-head">';
+  if(clickable)h+='<button type="button" class="cal-nav" data-calnav="-1" aria-label="الشهر السابق">›</button>';
+  h+="<b>"+MONTHS[month]+" "+year+"</b>";
+  if(clickable)h+='<button type="button" class="cal-nav" data-calnav="1" aria-label="الشهر التالي">‹</button>';
+  h+='</div><div class="cal-grid">';
+  DOW.forEach(function(d){h+='<div class="dow">'+d.slice(0,4)+"</div>";});
+  for(var i=0;i<startDay;i++)h+='<div class="day blank"></div>';
+  for(var d=1;d<=days;d++){
+    var date=new Date(year,month,d),s=iso(date),cls="day";
+    if(date<TODAY)cls+=" past";
+    else if(room.booked.indexOf(s)>-1)cls+=" booked";
+    else{
+      if(s===ci||s===co)cls+=" sel";
+      else if(ci&&co&&s>ci&&s<co)cls+=" inrange";
+    }
+    h+='<div class="'+cls+'"'+(clickable?' data-day="'+s+'"':"")+">"+d+"</div>";
+  }
+  h+='</div><div class="legend"><span><i style="background:rgba(62,207,142,.45)"></i>متاح</span><span><i style="background:rgba(255,122,122,.5)"></i>محجوز</span><span><i style="background:var(--gold)"></i>اختيارك</span></div></div>';
+  return h;
+}
+
+/* ---------- rooms grid ---------- */
+function renderRooms(){
+  var grid=document.getElementById("roomsGrid");
+  var list=rooms.filter(function(r){
+    if(filter.city&&r.city!==filter.city)return false;
+    if(r.capacity<filter.guests)return false;
+    if(filter.checkin&&filter.checkout&&overlap(r,filter.checkin,filter.checkout))return false;
+    return true;
+  });
+  document.getElementById("roomsCount").textContent=list.length?("نعرض "+list.length+" من "+rooms.length+" غرفة وجناح"+(filter.city?" في "+filter.city:"")+" — تتسع لـ "+filter.guests+" ضيف فأكثر"):"";
+  document.getElementById("noRooms").style.display=list.length?"none":"block";
+  grid.innerHTML=list.map(function(r){
+    return '<article class="room">'+
+      '<div class="visual" style="background:'+r.grad+'"><span class="arch"></span><span class="arch arch2"></span>'+
+      '<span class="city-tag">📍 '+r.city+'</span><span class="rate-tag">★ '+r.rating.toFixed(1)+'</span>'+
+      '<span class="big">'+r.emoji+'</span></div>'+
+      '<div class="room-body"><div class="hotel">'+r.hotel+' — '+r.city+'</div><h3>'+r.name+'</h3>'+
+      '<div class="meta"><span>👥 حتى '+r.capacity+' ضيوف</span><span>📐 '+r.size+' م²</span><span>⭐ '+r.rating.toFixed(1)+' / 5</span></div>'+
+      '<div class="amen">'+r.amen.map(function(a){return "<span>"+a+"</span>";}).join("")+"</div>"+
+      '<div class="avail-note">✓ متاح للحجز — اطّلع على تقويم التوفر بالأسفل</div>'+
+      '<div class="price-row"><div class="price"><b>'+fmt(r.price)+' ر.س</b> <span>/ الليلة</span></div></div>'+
+      '<div class="card-btns"><button class="btn small" data-book="'+r.id+'">احجز الآن</button>'+
+      '<button class="btn small ghost" data-cal="'+r.id+'">📅 تقويم التوفر</button></div></div>'+
+      '<div class="cal-box" id="calbox-'+r.id+'"></div></article>';
+  }).join("");
+  grid.querySelectorAll("[data-book]").forEach(function(b){b.addEventListener("click",function(){openBooking(+b.getAttribute("data-book"));});});
+  grid.querySelectorAll("[data-cal]").forEach(function(b){b.addEventListener("click",function(){
+    var r=roomById(+b.getAttribute("data-cal")),box=document.getElementById("calbox-"+r.id);
+    if(box.classList.contains("open")){box.classList.remove("open");box.innerHTML="";}
+    else{box.innerHTML=calendarHTML(r,TODAY.getFullYear(),TODAY.getMonth(),"","",false);box.classList.add("open");}
+  });});
+}
+
+/* ---------- booking modal ---------- */
+var bk=null;
+function openBooking(roomId){
+  var room=roomById(roomId);
+  bk={room:room,ci:filter.checkin||"",co:filter.checkout||"",guests:Math.min(filter.guests,room.capacity),
+      calY:TODAY.getFullYear(),calM:TODAY.getMonth()};
+  if(bk.ci&&bk.co&&(nightsBetween(bk.ci,bk.co)<=0||overlap(room,bk.ci,bk.co))){bk.ci="";bk.co="";}
+  renderModal();
+  document.getElementById("overlay").classList.add("open");
+}
+function closeModal(){document.getElementById("overlay").classList.remove("open");bk=null;}
+function summaryHTML(){
+  if(!bk.ci||!bk.co)return '<div class="summary"><div class="row"><span>اختر تاريخي الوصول والمغادرة من التقويم أو الحقول لعرض تفاصيل السعر.</span></div></div>';
+  if(nightsBetween(bk.ci,bk.co)<=0)return '<div class="summary"><div class="row"><span style="color:#ffb1b1">تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.</span></div></div>';
+  var p=priceBreakdown(bk.room,bk.ci,bk.co);
+  return '<div class="summary">'+
+    '<div class="row"><span>'+fmt(bk.room.price)+' ر.س × '+p.nights+' '+(p.nights===1?"ليلة":"ليالٍ")+'</span><b>'+fmt(p.sub)+' ر.س</b></div>'+
+    '<div class="row"><span>ضريبة القيمة المضافة (15%)</span><b>'+fmt(p.tax)+' ر.س</b></div>'+
+    '<div class="row"><span>رسوم خدمة بوكلي (5%)</span><b>'+fmt(p.fee)+' ر.س</b></div>'+
+    '<div class="row grand"><span>الإجمالي المستحق</span><b>'+fmt(p.total)+' ر.س</b></div></div>';
+}
+function renderModal(){
+  var r=bk.room;
+  var guestOpts="";for(var g=1;g<=r.capacity;g++)guestOpts+='<option value="'+g+'"'+(g===bk.guests?" selected":"")+">"+g+(g===1?" ضيف":" ضيوف")+"</option>";
+  document.getElementById("modalBox").innerHTML=
+   '<div class="modal-head"><div><div class="hotel">'+r.hotel+' — '+r.city+' · ★ '+r.rating.toFixed(1)+'</div>'+
+   '<h3>'+r.emoji+' '+r.name+'</h3><div class="meta"><span>👥 حتى '+r.capacity+' ضيوف</span><span>📐 '+r.size+' م²</span><span><b style="color:var(--gold2)">'+fmt(r.price)+' ر.س</b> / الليلة</span></div></div>'+
+   '<button class="x" id="mClose" aria-label="إغلاق">✕</button></div>'+
+   '<p style="color:var(--muted);font-size:14.5px">اختر ليالي إقامتك من التقويم (انقر يوم الوصول ثم يوم المغادرة) أو من حقول التواريخ.</p>'+
+   '<div id="mCal" style="margin-top:12px">'+calendarHTML(r,bk.calY,bk.calM,bk.ci,bk.co,true)+'</div>'+
+   '<div class="form-grid">'+
+   '<div class="field"><label for="mName">اسم الضيف الكامل *</label><input id="mName" type="text" placeholder="مثال: سارة العتيبي" value="'+esc(bk.name||"")+'"></div>'+
+   '<div class="field"><label for="mPhone">رقم الجوال *</label><input id="mPhone" type="tel" placeholder="05xxxxxxxx" value="'+esc(bk.phone||"")+'"></div>'+
+   '<div class="field"><label for="mIn">تاريخ الوصول *</label><input id="mIn" type="date" min="'+iso(TODAY)+'" value="'+bk.ci+'"></div>'+
+   '<div class="field"><label for="mOut">تاريخ المغادرة *</label><input id="mOut" type="date" min="'+iso(addDays(TODAY,1))+'" value="'+bk.co+'"></div>'+
+   '<div class="field"><label for="mGuests">عدد الضيوف</label><select id="mGuests">'+guestOpts+'</select></div>'+
+   '</div><div id="mSummary">'+summaryHTML()+'</div>'+
+   '<div class="err" id="mErr"></div>'+
+   '<button class="btn" id="mConfirm" style="width:100%;margin-top:18px;padding:16px">تأكيد الحجز ✦</button>';
+  document.getElementById("mClose").addEventListener("click",closeModal);
+  document.getElementById("mConfirm").addEventListener("click",confirmBooking);
+  ["mName","mPhone"].forEach(function(id){document.getElementById(id).addEventListener("input",function(e){bk[id==="mName"?"name":"phone"]=e.target.value;});});
+  document.getElementById("mGuests").addEventListener("change",function(e){bk.guests=+e.target.value;});
+  document.getElementById("mIn").addEventListener("change",function(e){bk.ci=e.target.value;refreshCal();});
+  document.getElementById("mOut").addEventListener("change",function(e){bk.co=e.target.value;refreshCal();});
+  bindCal();
+}
+function bindCal(){
+  var cal=document.getElementById("mCal");if(!cal)return;
+  cal.querySelectorAll("[data-calnav]").forEach(function(b){b.addEventListener("click",function(){
+    bk.calM+=+b.getAttribute("data-calnav");
+    if(bk.calM<0){bk.calM=11;bk.calY--;}if(bk.calM>11){bk.calM=0;bk.calY++;}
+    refreshCal();
+  });});
+  cal.querySelectorAll("[data-day]").forEach(function(el){el.addEventListener("click",function(){
+    var s=el.getAttribute("data-day"),room=bk.room;
+    if(s<iso(TODAY)||room.booked.indexOf(s)>-1)return;
+    if(!bk.ci||(bk.ci&&bk.co)){bk.ci=s;bk.co="";}
+    else if(s>bk.ci){bk.co=s;}
+    else{bk.ci=s;bk.co="";}
+    var i1=document.getElementById("mIn"),i2=document.getElementById("mOut");
+    if(i1)i1.value=bk.ci;if(i2)i2.value=bk.co;
+    refreshCal();
+  });});
+}
+function refreshCal(){
+  var cal=document.getElementById("mCal");
+  if(cal){cal.innerHTML=calendarHTML(bk.room,bk.calY,bk.calM,bk.ci,bk.co,true);bindCal();}
+  var sum=document.getElementById("mSummary");if(sum)sum.innerHTML=summaryHTML();
+}
+function showErr(msg){var e=document.getElementById("mErr");e.textContent=msg;e.classList.add("show");}
+function confirmBooking(){
+  var name=(document.getElementById("mName").value||"").trim();
+  var phone=(document.getElementById("mPhone").value||"").trim();
+  bk.name=name;bk.phone=phone;bk.guests=+document.getElementById("mGuests").value;
+  bk.ci=document.getElementById("mIn").value;bk.co=document.getElementById("mOut").value;
+  if(!name)return showErr("⚠️ فضلًا أدخل اسم الضيف الكامل.");
+  if(phone.replace(/\D/g,"").length<9)return showErr("⚠️ فضلًا أدخل رقم جوال صحيح (9 أرقام على الأقل).");
+  if(!bk.ci||!bk.co)return showErr("⚠️ فضلًا اختر تاريخي الوصول والمغادرة.");
+  if(bk.ci<iso(TODAY))return showErr("⚠️ تاريخ الوصول لا يمكن أن يكون في الماضي.");
+  if(nightsBetween(bk.ci,bk.co)<=0)return showErr("⚠️ تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.");
+  if(bk.guests>bk.room.capacity)return showErr("⚠️ عدد الضيوف يتجاوز سعة هذه الغرفة ("+bk.room.capacity+" كحد أقصى).");
+  if(overlap(bk.room,bk.ci,bk.co))return showErr("⚠️ بعض الليالي المختارة محجوزة بالفعل في هذه الغرفة — اختر تواريخ أخرى من التقويم.");
+  var p=priceBreakdown(bk.room,bk.ci,bk.co);
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",code="BK-";
+  for(var i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  var d=parseISO(bk.ci),end=parseISO(bk.co),dates=[];
+  while(d<end){dates.push(iso(d));bk.room.booked.push(iso(d));d=addDays(d,1);}
+  var booking={code:code,roomId:bk.room.id,roomName:bk.room.name,hotel:bk.room.hotel,city:bk.room.city,emoji:bk.room.emoji,
+    name:name,phone:phone,ci:bk.ci,co:bk.co,guests:bk.guests,nights:p.nights,total:p.total,dates:dates};
+  bookings.unshift(booking);
+  renderBookings();renderRooms();
+  document.getElementById("modalBox").innerHTML=
+   '<div class="success"><div class="seal">♛</div><h3>تم تأكيد حجزك!</h3>'+
+   '<p style="color:var(--muted)">أهلًا بك '+esc(name)+' في '+esc(booking.hotel)+' — '+esc(booking.city)+'</p>'+
+   '<div><span class="bk-code">'+code+'</span></div>'+
+   '<div class="summary" style="text-align:right">'+
+   '<div class="row"><span>الغرفة</span><b>'+booking.emoji+' '+esc(booking.roomName)+'</b></div>'+
+   '<div class="row"><span>الوصول</span><b>'+fmtDate(booking.ci)+'</b></div>'+
+   '<div class="row"><span>المغادرة</span><b>'+fmtDate(booking.co)+'</b></div>'+
+   '<div class="row"><span>المدة والضيوف</span><b>'+booking.nights+' '+(booking.nights===1?"ليلة":"ليالٍ")+' · '+booking.guests+' ضيوف</b></div>'+
+   '<div class="row grand"><span>الإجمالي (شامل الضرائب والرسوم)</span><b>'+fmt(booking.total)+' ر.س</b></div></div>'+
+   '<p style="color:var(--muted);font-size:14px;margin-top:12px">احتفظ برمز التأكيد لتقديمه عند تسجيل الوصول. تجد حجزك أيضًا في قسم «حجوزاتي».</p>'+
+   '<div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap">'+
+   '<button class="btn" id="sDone">تم، شكرًا</button><button class="btn ghost" id="sMine">عرض حجوزاتي</button></div></div>';
+  document.getElementById("sDone").addEventListener("click",closeModal);
+  document.getElementById("sMine").addEventListener("click",function(){closeModal();document.getElementById("mybookings").scrollIntoView({behavior:"smooth"});});
+  toast("🎉 تم تأكيد الحجز "+code+" في "+booking.hotel);
+}
+
+/* ---------- my bookings ---------- */
+function renderBookings(){
+  var box=document.getElementById("bookingsList");
+  if(!bookings.length){
+    box.innerHTML='<div class="empty"><span class="big">🧳</span><h3 class="serif" style="font-size:28px;color:var(--gold2)">لا توجد حجوزات بعد</h3><p>حين تحجز غرفة أو جناحًا ستظهر تفاصيله هنا مع رمز التأكيد.</p><a href="#rooms"><button class="btn small" style="margin-top:16px">تصفح الغرف والأجنحة</button></a></div>';
+    return;
+  }
+  box.innerHTML=bookings.map(function(b){
+    return '<div class="bk-card"><div><span class="bk-code">'+b.code+'</span>'+
+      '<h3>'+b.emoji+' '+esc(b.roomName)+'</h3><div class="hotel">'+esc(b.hotel)+' — '+esc(b.city)+'</div>'+
+      '<div class="bk-meta"><span>👤 '+esc(b.name)+'</span><span>📱 <span dir="ltr">'+esc(b.phone)+'</span></span><span>👥 '+b.guests+' ضيوف</span></div>'+
+      '<div class="bk-meta"><span>📅 الوصول: '+fmtDate(b.ci)+'</span><span>📅 المغادرة: '+fmtDate(b.co)+'</span><span>🌙 '+b.nights+' '+(b.nights===1?"ليلة":"ليالٍ")+'</span></div></div>'+
+      '<div class="bk-side"><div class="total">'+fmt(b.total)+' ر.س</div><span style="color:var(--muted);font-size:13px">شامل الضرائب والرسوم</span>'+
+      '<button class="btn small danger" data-cancel="'+b.code+'">إلغاء الحجز</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-cancel]").forEach(function(btn){btn.addEventListener("click",function(){
+    var code=btn.getAttribute("data-cancel"),idx=-1;
+    for(var i=0;i<bookings.length;i++)if(bookings[i].code===code)idx=i;
+    if(idx<0)return;
+    var b=bookings[idx],room=roomById(b.roomId);
+    if(room)room.booked=room.booked.filter(function(s){return b.dates.indexOf(s)<0;});
+    bookings.splice(idx,1);
+    renderBookings();renderRooms();
+    toast("تم إلغاء الحجز "+code+" وتحرير تواريخه — نأمل أن نراك قريبًا 🌙");
+  });});
+}
+
+/* ---------- search & filters ---------- */
+document.getElementById("search").addEventListener("submit",function(e){
+  e.preventDefault();
+  var ci=document.getElementById("sIn").value,co=document.getElementById("sOut").value;
+  var msg=document.getElementById("searchMsg");
+  if((ci&&!co)||(!ci&&co)){msg.textContent="⚠️ اختر تاريخي الوصول والمغادرة معًا، أو اتركهما فارغين للبحث بالمدينة والضيوف فقط.";return;}
+  if(ci&&co&&nightsBetween(ci,co)<=0){msg.textContent="⚠️ تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.";return;}
+  filter.city=document.getElementById("sCity").value;
+  filter.guests=+document.getElementById("sGuests").value;
+  filter.checkin=ci;filter.checkout=co;
+  syncChips();renderRooms();
+  var n=document.querySelectorAll("#roomsGrid .room").length;
+  msg.textContent=n?("✦ وجدنا لك "+n+" خيارًا متاحًا"+(ci?" من "+fmtDate(ci)+" إلى "+fmtDate(co)+" ("+nightsBetween(ci,co)+" ليالٍ)":"")+"."):"لا توجد غرف متاحة بهذه المعايير — جرّب تواريخ أو مدينة أخرى.";
+  document.getElementById("rooms").scrollIntoView({behavior:"smooth"});
+});
+function syncChips(){
+  document.querySelectorAll("#cityFilters .chip").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-city")===filter.city);});
+  document.getElementById("sCity").value=filter.city;
+}
+document.querySelectorAll("#cityFilters .chip").forEach(function(c){c.addEventListener("click",function(){
+  filter.city=c.getAttribute("data-city");syncChips();renderRooms();
+});});
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+
+/* init */
+document.getElementById("sIn").min=iso(TODAY);
+document.getElementById("sOut").min=iso(addDays(TODAY,1));
+renderRooms();renderBookings();
+</script>
+</body>
+</html>
