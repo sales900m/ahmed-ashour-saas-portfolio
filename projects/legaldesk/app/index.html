@@ -829,14 +829,16 @@ function renderBilling() {
       "<b>" + money(caseTotal(c.id)) + "</b></div>").join("")
     : "<p style='color:var(--slate2)'>لا توجد ساعات مسجلة بعد.</p>";
 
-  const subtotal = entries.reduce((s, e) => s + entryFee(e), 0);
+  const invClient = withTotals.length ? withTotals[0].client : "";
+  const invEntries = entries.filter((e) => { const c = caseById(e.caseId); return c && c.client === invClient; });
+  const subtotal = invEntries.reduce((s, e) => s + entryFee(e), 0);
   const vat = subtotal * 0.15;
   const total = subtotal + vat;
-  const totalHours = entries.reduce((s, e) => s + e.hours, 0);
+  const totalHours = invEntries.reduce((s, e) => s + e.hours, 0);
   $("#invNo").textContent = "فاتورة أتعاب رقم INV-" + invoiceSeq + " · مكتب النجار للمحاماة · " + fmtDateShort(new Date().toISOString().slice(0, 10));
   $("#invoiceRows").innerHTML =
     invRow("إجمالي الساعات القابلة للفوترة", numFmt.format(totalHours) + " ساعة") +
-    invRow("عدد القضايا المشمولة", withTotals.length + " قضايا") +
+    invRow("العميل", invClient) + invRow("عدد القضايا المشمولة", withTotals.filter((c)=>c.client===invClient).length + " قضايا") +
     invRow("المجموع قبل الضريبة", money(subtotal)) +
     invRow("ضريبة القيمة المضافة (١٥٪)", money(vat)) +
     "<div class='inv-row total'><span>الإجمالي المستحق</span><b>" + money(total) + "</b></div>";
@@ -902,7 +904,9 @@ $("#billForm").addEventListener("submit", (e) => {
     " — إجمالي القضية الآن " + money(caseTotal(caseId)) + ".");
 });
 $("#issueInvoice").addEventListener("click", () => {
-  const subtotal = entries.reduce((s, e) => s + entryFee(e), 0);
+  const invClient = withTotals.length ? withTotals[0].client : "";
+  const invEntries = entries.filter((e) => { const c = caseById(e.caseId); return c && c.client === invClient; });
+  const subtotal = invEntries.reduce((s, e) => s + entryFee(e), 0);
   const total = subtotal * 1.15;
   toast("صدرت الفاتورة INV-" + invoiceSeq,
     "الإجمالي المستحق " + money(total) + " شاملاً ضريبة القيمة المضافة، وأُرسلت نسخة إلى الموكلين.");

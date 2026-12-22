@@ -422,11 +422,11 @@ function renderStats(){
   $("statOpen").textContent=open.length;
   $("statOpenNote").textContent=urgent?("منها "+urgent+" عاجلة"):"لا توجد عاجلة 🎉";
   $("statResponse").textContent="٤ دقائق";
-  $("statCsat").textContent="٩٦٪";
+  $("statCsat").textContent="96%";
   var pct=open.length?Math.round(within/open.length*100):100;
   $("statSla").textContent=pct+"٪";
   var note=$("statSlaNote");
-  note.textContent=pct>=90?"ضمن الهدف 🎯":"يحتاج متابعة";
+  note.textContent=pct>=90?"ضمن الهدف 🎯":"للمتابعة";
   note.className=pct>=90?"up":"down";
   $("navOpenCount").textContent=open.length;
 }
